@@ -268,7 +268,7 @@
   
     
   
-  Сети
+  DevOps/SRE
 
         </a>
       </li>
@@ -828,7 +828,7 @@
   <span class="md-ellipsis">
     
   
-    Сети
+    DevOps/SRE
   
 
     
@@ -845,7 +845,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Сети
+    DevOps/SRE
   
 
           </label>
@@ -1112,6 +1112,10 @@
 
 
 <h1 id="_1">Точка входа<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Это не пособие с нуля, подразумевается наличие базовых знаний. Пеhед чтением советую ознакомиться с каналом <code>Core Dumped</code> а именно с плейлистом посвященным Операционным Системам.</p>
+</div>
 <p><strong>make</strong> - утилита автоматизации сборки программ, которая выполняет правила сборки и команды, описанные в Makefile.
 В качестве аргумента принимает цель а также поддерживает некоторые флаги.</p>
 <p><strong>QEMU</strong> - программный эмулятор и визуализатор аппаратных платформ, позволяющий запускать операционные системы и программы для различных архитектур процессоров</p>
@@ -1230,18 +1234,21 @@
 <hr />
 </div>
 <h3 id="_2">Объектные файлы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
-<p>Файл с расширением <code>.o</code> — отдельно собранная часть будущего ядра.</p>
+<p>Вначале все C проходят препроцессинг в котором обрабатываются и подставляются все директивы препроцессора, то бишь все начинаюшееся с #
+Итоговый файл имеет уже другое расширение файла равное .i (расшифрвки как таковой нет)</p>
+<p>После выполняется работа комилятора который разбирает программу, понимает её синтаксис и семантику, строит внутреннее представление программы, выполняет проверки типов и оптимизации, а затем генерирует код для выбранной архитектуры. В нашем случае компилятор генерирует ассемблерный код именно для архитектуры RISC-V, а ассемблер затем превращает его в машинные инструкции RISC-V</p>
 <p>Для C:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>kernel/main.c
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>kernel/main.i
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    ↓ compiler
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>kernel/main.o
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>kernel/main.S
 </span></code></pre></div>
+<p>После идет процесс ассемблирования в котором наши текстовые представления команд преобразуются в машинные инструкции</p>
 <p>Для assembly:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>kernel/entry.S
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>kernel/entry.S
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    ↓ assembler
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>kernel/entry.o
 </span></code></pre></div>
-<p>объектный файл уже содержит часть машинного кода и данных, но ещё не является полным ядром.</p>
+Файл с расширением <code>.o</code> - это уже бинарный файл, но обычно ещё не готовая самостоятельная программа, отдельно собранная часть будущего ядра. Объектный файл уже содержит часть машинного кода и данных, но ещё не является полным ядром.</p>
 <p>Позднее линковщик объединит объектные файлы:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>entry.o
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>kalloc.o
@@ -1550,10 +1557,10 @@
 </span><span id="__span-48-11"><a id="__codelineno-48-11" name="__codelineno-48-11" href="#__codelineno-48-11"></a>    определяет userinit
 </span><span id="__span-48-12"><a id="__codelineno-48-12" name="__codelineno-48-12" href="#__codelineno-48-12"></a>    определяет scheduler
 </span></code></pre></div>
-<p>Место объектного файла, которое зависит от ещё неизвестного адреса, сопровождается специальной записью для линковщика. Такая запись называется реллокацией.</p>
+<p>Место объектного файла, которое зависит от ещё неизвестного адреса, сопровождается специальной записью для линковщика. Такая запись называется реллокационной.</p>
 <p>На данном уровне достаточно следующего определения:</p>
 <blockquote>
-<p>Реллокация указывает линковщику, какое место машинного кода или данных нужно исправить после вычисления окончательного адреса функции.</p>
+<p>Реллокационная запись указывает линковщику, какое место машинного кода или данных нужно исправить после вычисления окончательного адреса функции.</p>
 </blockquote>
 <p>В результате компилятор может отдельно собрать <code>main.o</code>, не зная физических адресов функций из остальных файлов. Эти адреса позднее вычислит линковщик.</p>
 <p><strong>Что находится в объектном файле</strong></p>
@@ -1597,8 +1604,7 @@
 </span></code></pre></div>
 <p>Для <code>.bss</code> нет необходимости хранить в исполняймом файле тысячи нулевых байтов. Достаточно записать размер области и требование создать её с нулевым начальным содержимым.</p>
 <p>Поэтому <code>.bss</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a>занимает место в памяти после загрузки;
-</span><span id="__span-56-2"><a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a>не требует хранения всех своих нулей в файле.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a>занимает место в памяти после загрузки исполняемого файла, но не требует хранения всех своих нулей в файле.
 </span></code></pre></div>
 <p>Упрощённо <code>kernel/main.o</code> можно представить так:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a>kernel/main.o
