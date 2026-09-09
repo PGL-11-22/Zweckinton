@@ -48,7 +48,7 @@ nav:
           - xv6:
               - Путеводитель: programming/os/xv6/index.md
 
-  - Сети:
+  - DevOps/SRE:
       - Обзор: network/index.md
 
   # - Физика:

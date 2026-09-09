@@ -1,25 +1,24 @@
 # Ямщиков Герман М3\*33
 
-Сборник конспектов, работ, проектов и идей.
+Кофе не помогает от альцгеймера
 
 ---
 
-## Основные разделы
 
 <div class="grid cards" markdown>
 
-- :material-function-variant: [**Математика**](math/)
+- :material-function-variant: [**Матанское**](math/)
 
   ***
 
   Топология, теория гомотопий и категорий, Линейная алгебра, Математическая логика.
 
-- :material-code-braces: [**Программирование**](programming/)
+- :material-code-braces: [**Програ**](programming/)
 
   ***
 
-  Rust, ASM, системное программирование, архитектура ПО.
+  Rust, C/ASM, OS
 
-- :material-router-network: [**Сети**](network/)
+- :material-router-network: [**DevOps/SRE**](network/)
 
 </div>
