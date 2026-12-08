@@ -1,1 +1,12 @@
 site/
+
+# Local LaTeX build files and editor settings
+/docs/math/logic/latex/Math_logig_full.aux
+/docs/math/logic/latex/Math_logig_full.aux.bad
+/docs/math/logic/latex/Math_logig_full.log
+/docs/math/logic/latex/Math_logig_full.out
+/docs/math/logic/latex/Math_logig_full.toc
+/docs/math/logic/latex/Math_logig_full.fdb_latexmk
+/docs/math/logic/latex/Math_logig_full.fls
+/docs/math/logic/latex/Math_logig_full.xdv
+/docs/math/logic/latex/.vscode/settings.json

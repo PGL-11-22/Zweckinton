@@ -1,33 +1,40 @@
-\documentclass[12pt,a4paper,oneside,openany]{book}
-
+\documentclass[12pt,a4paper,twoside,openany]{book}
 % Компилировать через XeLaTeX.
 \usepackage{fontspec}
 \usepackage{polyglossia}
 \setmainlanguage{russian}
 \setotherlanguage{english}
-\setmainfont{DejaVu Serif}[
+\setmainfont{LibertinusSerif-Regular.otf}[
     Ligatures=TeX,
-    Scale=1.02
+    BoldFont=LibertinusSerif-Bold.otf,
+    ItalicFont=LibertinusSerif-Italic.otf,
+    BoldItalicFont=LibertinusSerif-BoldItalic.otf
 ]
-\setsansfont{DejaVu Sans}[
+\setsansfont{LibertinusSans-Regular.otf}[
     Ligatures=TeX,
-    Scale=MatchLowercase
+    Scale=MatchLowercase,
+    BoldFont=LibertinusSans-Bold.otf,
+    ItalicFont=LibertinusSans-Italic.otf
 ]
-\setmonofont{DejaVu Sans Mono}[
+\setmonofont{LibertinusMono-Regular.otf}[
     Scale=MatchLowercase
 ]
 
+\usepackage{graphicx}
+\usepackage{tikz}
 % Математика
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{unicode-math}
+\setmathfont{LibertinusMath-Regular.otf}
 \allowdisplaybreaks
 \usepackage{changepage}
 % Страница
 \usepackage[
-    left=24mm,
-    right=21mm,
-    top=24mm,
-    bottom=26mm,
-    headsep=8mm
+    inner=27mm,
+    outer=22mm,
+    top=23mm,
+    bottom=27mm,
+    headsep=7mm
 ]{geometry}
 
 % Единое оформление текста
@@ -36,15 +43,19 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{setspace}
-\onehalfspacing
+\setstretch{1.12}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{0pt}
 \emergencystretch=2em
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
-\definecolor{logicblue}{HTML}{1F4E79}
-\definecolor{logicteal}{HTML}{2F6F73}
-\definecolor{logicgray}{HTML}{5F6872}
-\definecolor{logicline}{HTML}{D8DEE6}
+\definecolor{logicblue}{HTML}{183B56}
+\definecolor{logicteal}{HTML}{315E63}
+\definecolor{logicgray}{HTML}{59636D}
+\definecolor{logicline}{HTML}{C8D0D7}
 
 \setlist{
     topsep=0.45\baselineskip,
@@ -66,30 +77,37 @@
 % Заголовки
 \usepackage{titlesec}
 \titleformat{\chapter}[display]
-  {\normalfont\sffamily\bfseries\color{logicblue}\raggedright}
-  {\Large\MakeUppercase{\chaptername}\ \thechapter}
-  {0.6em}
+  {\normalfont\rmfamily\bfseries\color{logicblue}\raggedright}
+  {\Large\sffamily\mdseries\MakeUppercase{\chaptername}\ \thechapter}
+  {0.7em}
   {\Huge}
-  [\vspace{0.4em}{\titlerule[0.8pt]}]
-\titlespacing*{\chapter}{0pt}{-8pt}{28pt}
+  [\vspace{0.45em}{\color{logicline}\titlerule[0.7pt]}]
+\titlespacing*{\chapter}{0pt}{-6pt}{30pt}
 
 \titleformat{name=\chapter,numberless}[display]
-  {\normalfont\sffamily\bfseries\color{logicblue}\raggedright}
+  {\normalfont\rmfamily\bfseries\color{logicblue}\raggedright}
   {}
   {0pt}
   {\Huge}
-  [\vspace{0.4em}{\titlerule[0.8pt]}]
-\titlespacing*{name=\chapter,numberless}{0pt}{-8pt}{24pt}
+  [\vspace{0.45em}{\color{logicline}\titlerule[0.7pt]}]
+\titlespacing*{name=\chapter,numberless}{0pt}{-6pt}{26pt}
+
+\titleformat{\part}[display]
+  {\normalfont\centering\color{logicblue}}
+  {\Large\sffamily\MakeUppercase{\partname}\ \thepart}
+  {1em}
+  {\Huge\rmfamily\bfseries}
+\titlespacing*{\part}{0pt}{0pt}{2\baselineskip}
 
 \titleformat{\section}
-  {\normalfont\Large\sffamily\bfseries\color{logicteal}}
+  {\normalfont\Large\rmfamily\bfseries\color{logicteal}}
   {\thesection}
   {0.75em}
   {}
 \titlespacing*{\section}{0pt}{1.4\baselineskip}{0.55\baselineskip}
 
 \titleformat{\subsection}
-  {\normalfont\large\sffamily\bfseries\color{logicblue}}
+  {\normalfont\large\rmfamily\bfseries\color{logicblue}}
   {\thesubsection}
   {0.7em}
   {}
@@ -105,26 +123,85 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\small\color{logicgray}Математическая логика}
-\fancyhead[R]{\sffamily\small\color{logicgray}\nouppercase{\leftmark}}
-\fancyfoot[C]{\sffamily\small\color{logicgray}\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[LE]{\sffamily\small\color{logicgray}\thepage\quad\nouppercase{\leftmark}}
+\fancyhead[RO]{\sffamily\small\color{logicgray}\nouppercase{\rightmark}\quad\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{logicline}\leaders\hrule height \headrulewidth\hfill}}
 \setlength{\headheight}{25pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\sffamily\small\color{logicgray}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
 
 % Теоремные окружения
-\theoremstyle{definition}
-\newtheorem{definition}{Определение}[chapter]
-\newtheorem{example}{Пример}[chapter]
+\newtheoremstyle{logicplain}
+  {0.8\baselineskip}
+  {0.8\baselineskip}
+  {\itshape}
+  {}
+  {\sffamily\bfseries\color{logicblue}}
+  {.}
+  {0.55em}
+  {}
+\newtheoremstyle{logicdefinition}
+  {0.8\baselineskip}
+  {0.8\baselineskip}
+  {\normalfont}
+  {}
+  {\sffamily\bfseries\color{logicblue}}
+  {.}
+  {0.55em}
+  {}
+\newtheoremstyle{logicremark}
+  {0.65\baselineskip}
+  {0.65\baselineskip}
+  {\normalfont}
+  {}
+  {\sffamily\bfseries\color{logicgray}}
+  {.}
+  {0.55em}
+  {}
 
-\theoremstyle{plain}
+\theoremstyle{logicplain}
 \newtheorem{theorem}{Теорема}[chapter]
-\newtheorem{lemma}{Лемма}[chapter]
-\newtheorem{proposition}{Утверждение}[chapter]
-\newtheorem{corollary}{Следствие}[chapter]
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{proposition}[theorem]{Утверждение}
+\newtheorem{corollary}[theorem]{Следствие}
 
-\theoremstyle{remark}
-\newtheorem{remark}{Замечание}[chapter]
+\theoremstyle{logicdefinition}
+\newtheorem{definition}[theorem]{Определение}
+\newtheorem{example}[theorem]{Пример}
+
+\theoremstyle{logicremark}
+\newtheorem{remark}[theorem]{Замечание}
+
+% Старые фрагменты конспекта используют заголовки без окружений.
+% Эти команды подключают их к общей нумерации, не меняя формулировок.
+\newcommand{\logicstatementheading}[2][]{%
+  \par\addvspace{0.8\baselineskip}%
+  \refstepcounter{theorem}%
+  \noindent{\sffamily\bfseries\color{logicblue}#2~\thetheorem%
+  \if\relax\detokenize{#1}\relax.\else\ (#1).\fi}\enspace\ignorespaces
+}
+\newcommand{\definitionheading}[1][]{\logicstatementheading[#1]{Определение}}
+\newcommand{\theoremheading}[1][]{\logicstatementheading[#1]{Теорема}}
+\newcommand{\lemmaheading}[1][]{\logicstatementheading[#1]{Лемма}}
+\newcommand{\exampleheading}[1][]{\logicstatementheading[#1]{Пример}}
+\newcommand{\remarkheading}[1][]{\logicstatementheading[#1]{Замечание}}
+\newcommand{\inlinetheoremheading}[1]{%
+  \refstepcounter{theorem}%
+  {\sffamily\bfseries\color{logicblue}Теорема~\thetheorem\ (#1)}%
+}
+\newcommand{\proofheading}{%
+  \par\addvspace{0.6\baselineskip}%
+  \noindent{\itshape\color{logicgray}Доказательство.}\enspace\ignorespaces
+}
+\newcommand{\justificationheading}{%
+  \par\addvspace{0.6\baselineskip}%
+  \noindent{\itshape\color{logicgray}Обоснование.}\enspace\ignorespaces
+}
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
 
 % Команды
 \newcommand{\N}{\mathbb{N}}
@@ -143,26 +220,86 @@
   }%
 }
 
-\title{\sffamily\bfseries\color{logicblue}Полный курс математической логики}
-\author{Ямщиков Герман M3233}
-\usepackage{tikz}
+\title{Полный курс математической логики}
+\author{Ямщиков Герман Андреевич}
+
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[inner sep=0] at (current page.center) {%
+        \includegraphics[width=\paperwidth]{conver.jpg}%
+      };
+    \end{tikzpicture}
+
+    \null
+  \end{titlepage}%
+}
+
 \usepackage[unicode=true]{hyperref}
 \hypersetup{
     colorlinks=true,
     linkcolor=logicblue,
     citecolor=logicblue,
     urlcolor=logicteal,
+    linktoc=all,
+    pdfstartview=FitH,
     pdftitle={Полный курс математической логики},
     pdfauthor={Yamshchikov German M3233}
 }
+\newcommand{\logicref}[2]{\hyperref[#1]{#2}}
 
 \begin{document}
 
-\maketitle
-\tableofcontents
-\chapter*{Главы 1-3 покрывют курс Д.Штукенберга "Математическая логика"}
-\addcontentsline{toc}{chapter}{Главы 1-3 покрывют курс Д.Штукенберга "Математическая логика"}
+\frontmatter
 
+\hypersetup{pageanchor=false}
+\maketitle
+\hypersetup{pageanchor=true}
+
+\section*{Аннотация}
+\addcontentsline{toc}{chapter}{Аннотация}
+
+Данная книга представляет собой полный курс Математической Логики, охватывающий
+все основные направления данной дисциплина, а также исходящие из нее
+Будут рассматриваться логика высказываний, различные исчисления в том числе классические,
+интуанистские и предикатов и логике первого порядка. Также особо внимание будет уделяться теории моделей, теории доказательств,
+теории множеств, теории вычислимости и теории типов.
+Каждый из разделов имеет свои пререквизиты которые будут указаны вначале главы, для понимая уровня входа.
+Первые разделы, а именоо "Исчисление высказываний", "Теории первого порядка" и " Теории множеств" не имеют никаких обязательных пререквизитов и доступны для
+изучения на любом уровне. 
+
+\vspace{2\baselineskip}
+\section*{Предисловие}
+\addcontentsline{toc}{chapter}{Предисловие}
+
+Изначально все это был один конспект по курсу "Теория Моделей" который вышел по итогу таким большим, что конспектом его стало тяжело и оскорбительно называть.
+Вследствии я решил дополнить введением в саму математическую логику в целом, чтобы теория моделей не возникала в тексте из ниоткуда, а естественно продолжала уже введённый язык, методы и идеи.
+Далее я решил постепенно добавлять конспекты с других смежных и связных с мат логом тем а также тех что продолжают его идею и базируются на знаниях о нем как теория типов.
+Оставалась лишь проблема объединения всех конспектов в одно единое повествование.
+Итоговый текст задуман как единый курс, в котором отдельные разделы математической логики 
+рассматриваются не как изолированные дисциплины, а как части одной единой системы под наванием - \textbf{Математическая Логика}
+
+В основе лежат следующие курсы университета ИТМО кафедры ФИТиП:
+
+\begin{itemize}
+    \item \href{https://www.youtube.com/watch?v=YL8804ROdD0&list=PLd7QXkfmSY7YdrB_6P9CrQlLn7J-sggI7}{для глав 1--3 --- курс Дмитрия Штукенберга ``Математическая логика''};
+    \item \href{https://www.youtube.com/playlist?list=PLd7QXkfmSY7aCY9Z1Bc6m3-uUKG99QJHU}{для главы 4 --- курс Романа Попкова ``Между алгеброй и логикой'';}
+    \item \href{https://www.youtube.com/watch?v=2duqp1Kt160&list=PLd7QXkfmSY7ZpTpXIvlTBLFdX70KgTwcP&index=9}{для главы 5 --- курс Андрея Станкевича ``Дискретная математика (Вторая половина 4ого семестра)''};
+    \item \href{https://www.youtube.com/playlist?list=PLd7QXkfmSY7bHlfFLrWBgpwEQPXni92w6}{для главы 6 --- курс Дмитрия Штукенберга ``Теория типов''}.
+\end{itemize}
+
+Данная работа более не является простым пересказом данных лекций, а просто содержит их в себе в качестве каркас
+
+\tableofcontents
+
+\chapter*{Введение}
+\addcontentsline{toc}{chapter}{Введение}
+
+
+
+\mainmatter
 \chapter{Исчисление высказываний}
 Для начала, мы, как люди, говорим на двух языках:
 \begin{itemize}
@@ -213,7 +350,7 @@ A,\ B,\ C,\ \ldots,\ A_1,\ A_2,\ \ldots,\ A',\ B'',\ \ldots
 посредством оценки.
 \vspace{6mm}
 
-\textbf{Определение:} Высказывание - определяется индуктивно следующим образом:
+\definitionheading Высказывание - определяется индуктивно следующим образом:
 \begin{adjustwidth}{2em}{0pt}
 \begin{enumerate}
     \item Всякая пропозициональная переменная является высказыванием.
@@ -241,7 +378,7 @@ A,\ B,\ C,\ \ldots,\ A_1,\ A_2,\ \ldots,\ A',\ B'',\ \ldots
 
 
 \vspace{10mm}
-\noindent\textbf{Замечание.}
+\remarkheading
 В полной записи каждая двуместная логическая связка вместе со своими
 аргументами заключается в скобки. Однако такая запись может оказаться
 громоздкой, поэтому вводятся соглашения, позволяющие опускать часть
@@ -283,7 +420,7 @@ A\to B\to C
 
 \subsection{Логическая система и Логика высказываний}
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Логика высказываний} задаёт класс рассматриваемых выражений,
 способы придания этим выражениям смысла и допустимые способы рассуждения
 над ними.
@@ -311,7 +448,7 @@ A\to B\to C
 
 
 \vspace{5mm}
-\textbf{Определение.}
+\definitionheading
 \textbf{Логической системой} называется тройка
 \[
 \mathcal{F}=\langle L,\mathcal{A},\mathcal{R}\rangle,
@@ -329,11 +466,11 @@ A\to B\to C
 \vspace{7mm}
 
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Аксиома} --- исходное высказывание логической системы, которое
 разрешается использовать в доказательстве без предварительного вывода.
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Схема аксиом} --- выражение метаязыка, задающее множество аксиом
 посредством подстановки произвольных высказываний вместо
 метапеременных.
@@ -363,7 +500,7 @@ A\to((B\lor C)\to A).
 
 \subsection{Правила вывода}
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Правило вывода} определяет допустимый способ получения нового
 высказывания из одного или нескольких уже имеющихся высказываний.
 
@@ -371,7 +508,7 @@ A\to((B\lor C)\to A).
 
 \vspace{7mm}
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Доказательством} в логической системе
 \[
 \mathcal{F}=\langle L,\mathcal{A},\mathcal{R}\rangle
@@ -400,7 +537,7 @@ A\to((B\lor C)\to A).
 
 \vspace{7mm}
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется \textbf{доказуемым} в логической
 системе \(\mathcal{F}\), если существует доказательство, последним
 высказыванием которого является \(\alpha\).
@@ -418,14 +555,14 @@ A\to((B\lor C)\to A).
 
 Доказуемое высказывание называется \textbf{теоремой логической системы}.
 
-\textbf{Замечание.}
+\remarkheading
 Доказуемость является синтаксическим понятием. Она определяется только
 аксиомами и правилами вывода и непосредственно не зависит от
 истинностных значений высказываний.
 
 \subsection{Исчисление высказываний}
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Исчислением высказываний} называется логическая система
 \[
 \mathrm{ИВ}
@@ -512,7 +649,7 @@ f_{\neg}:V\to V.
 
 Пусть $\alpha$ — некоторое высказывание, а $P$ — множество пропозициональных переменных, встречающихся в $\alpha$. (хотя можно и сказать что мы берём мнжество \textbf{ВСЕХ} пропозициональных переменных, чтобы потом при переходе к множеству формул \(\Gamma\) не приходилось менять область определения оценки)
 
-\textbf{Определение:} Оценкой переменных называется функция
+\definitionheading Оценкой переменных называется функция
 \[
 v:P\to V.
 \]
@@ -583,7 +720,7 @@ v(\beta)=\text{Л}.
 входящих в него пропозициональных переменных и способом построения
 самого высказывания.
 
-\textbf{Замечание.}
+\remarkheading
 Оценка высказывания определяется рекурсивно по его построению.
 Поэтому однозначность структуры высказывания и соглашения о расстановке
 скобок необходимы для однозначного вычисления его значения.
@@ -602,7 +739,7 @@ v(B\to A)=\text{И}.
 \]
 
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется \textbf{истинным при оценке} \(v\),
 если
 \[
@@ -620,7 +757,7 @@ v(\alpha)=\text{Л},
 \]
 то высказывание \(\alpha\) называется ложным при оценке \(v\).
 
-\textbf{Определение.}
+\definitionheading
 Оценка \(v\) называется \textbf{моделью высказывания} \(\alpha\), если
 \[
 v\models\alpha.
@@ -629,7 +766,7 @@ v\models\alpha.
 Иначе говоря, моделью высказывания является такая оценка
 пропозициональных переменных, при которой это высказывание истинно.
 
-\textbf{Пример.}
+\exampleheading
 Пусть
 \[
 \alpha=A\mathbin{\&}B.
@@ -645,7 +782,7 @@ v(B)=\text{И}.
 
 Пусть \(\Gamma\) --- некоторое множество высказываний.
 
-\textbf{Определение.}
+\definitionheading
 Оценка \(v\) называется \textbf{моделью множества высказываний}
 \(\Gamma\), если она является моделью каждого высказывания из
 \(\Gamma\):
@@ -671,7 +808,7 @@ v\models\gamma.
 
 \subsection{Выполнимость и общезначимость}
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется \textbf{выполнимым}, если существует
 хотя бы одна оценка \(v\), при которой оно истинно:
 \[
@@ -684,7 +821,7 @@ v\models\gamma.
 \operatorname{Mod}(\alpha)\neq\varnothing.
 \]
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется \textbf{общезначимым}, если оно
 истинно при любой оценке:
 \[
@@ -702,7 +839,7 @@ A\lor\neg A
 \]
 является общезначимым.
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется \textbf{противоречивым}, или
 \textbf{невыполнимым}, если оно не имеет ни одной модели:
 \[
@@ -717,7 +854,7 @@ A\mathbin{\&}\neg A
 \vspace{5mm}
 
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется \textbf{логическим следствием}
 множества высказываний \(\Gamma\), если каждая модель \(\Gamma\)
 является моделью \(\alpha\).
@@ -929,7 +1066,7 @@ v\models\alpha
 "Я не вру" - если я могу доказать что-то на бумаге, то это обязательно истинно в реале (модели)
 \vspace{7mm}
 
-\textbf{Определение.}
+\definitionheading
 КИВ называется \textbf{корректным} относительно классической семантики,
 если для любого высказывания \(\alpha\)
 \[
@@ -941,7 +1078,7 @@ v\models\alpha
 Иными словами, всякое доказуемое в КИВ высказывание должно быть
 общезначимым.
 
-\textbf{Теорема о корректности КИВ.}
+\theoremheading[О корректности КИВ]\label{thm:kiv-soundness}
 Классическое исчисление высказываний корректно относительно
 классической двузначной семантики:
 \[
@@ -972,7 +1109,7 @@ modus ponens сохраняет истинность: если
 \vspace{7mm}
 
 
-\textbf{Определение.}
+\definitionheading
 КИВ называется \textbf{полным} относительно классической семантики,
 если для любого высказывания \(\alpha\)
 \[
@@ -984,7 +1121,7 @@ modus ponens сохраняет истинность: если
 Иными словами, всякое общезначимое высказывание должно быть доказуемо
 в КИВ.
 
-\textbf{Теорема о полноте КИВ.}
+\theoremheading[О полноте КИВ]\label{thm:kiv-completeness}
 Классическое исчисление высказываний полно относительно классической
 двузначной семантики:
 \[
@@ -993,7 +1130,7 @@ modus ponens сохраняет истинность: если
 \vdash_{\mathrm{КИВ}}\alpha.
 \]
 
-Из корректности и полноты следует:
+Из \logicref{thm:kiv-soundness}{корректности} и \logicref{thm:kiv-completeness}{полноты} следует:
 \[
 \boxed{
 \vdash_{\mathrm{КИВ}}\alpha
@@ -1007,7 +1144,7 @@ modus ponens сохраняет истинность: если
 
 \subsubsection{Непротиворечивость}
 
-\textbf{Определение.}
+\definitionheading
 КИВ называется \textbf{непротиворечивым}, если не существует
 высказывания \(\alpha\), для которого одновременно доказуемы
 \(\alpha\) и его отрицание:
@@ -1022,10 +1159,10 @@ modus ponens сохраняет истинность: если
 
 В противном случае исчисление называется противоречивым.
 
-\textbf{Теорема.}
+\theoremheading\label{thm:kiv-consistency}
 Классическое исчисление высказываний непротиворечиво.
 
-\textbf{Доказательство.}
+\proofheading
 Предположим противное: для некоторого высказывания \(\alpha\)
 одновременно выполняются
 \[
@@ -1034,7 +1171,7 @@ modus ponens сохраняет истинность: если
 \vdash_{\mathrm{КИВ}}\neg\alpha.
 \]
 
-По корректности КИВ получаем
+По \logicref{thm:kiv-soundness}{корректности КИВ} получаем
 \[
 \models\alpha
 \qquad\text{и}\qquad
@@ -1048,7 +1185,7 @@ modus ponens сохраняет истинность: если
 
 \subsubsection{Разрешимость}
 
-\textbf{Определение.}
+\definitionheading
 КИВ называется \textbf{разрешимым}, если существует алгоритм, который
 для любого высказывания \(\alpha\) за конечное число шагов определяет,
 выполняется ли
@@ -1068,14 +1205,14 @@ modus ponens сохраняет истинность: если
 \]
 должно быть разрешимым множеством.
 
-\textbf{Теорема.}
+\theoremheading\label{thm:kiv-decidability}
 Классическое исчисление высказываний разрешимо.
 
-\textbf{Обоснование.}
+\justificationheading
 Для произвольного высказывания \(\alpha\) можно построить конечную
 таблицу истинности и проверить, является ли оно общезначимым.
 
-В силу корректности и полноты
+В силу \logicref{thm:kiv-soundness}{корректности} и \logicref{thm:kiv-completeness}{полноты}
 \[
 \vdash_{\mathrm{КИВ}}\alpha
 \quad\Longleftrightarrow\quad
@@ -1087,7 +1224,7 @@ modus ponens сохраняет истинность: если
 
 \vspace{7mm}
 
-\textbf{Замечание.}
+\remarkheading
 Корректность, полнота, непротиворечивость и разрешимость не являются
 свойствами, специфическими только для КИВ. Соответствующие вопросы
 можно ставить и для других исчислений высказываний.
@@ -1122,7 +1259,7 @@ modus ponens сохраняет истинность: если
 \models\alpha\lor\neg\alpha.
 \]
 
-В силу полноты КИВ:
+В силу \logicref{thm:kiv-completeness}{полноты КИВ}:
 \[
 \vdash_{\mathrm{КИВ}}\alpha\lor\neg\alpha.
 \]
@@ -1158,7 +1295,7 @@ modus ponens сохраняет истинность: если
 \models((\alpha\to\beta)\to\alpha)\to\alpha.
 \]
 
-Следовательно, в силу полноты КИВ он доказуем:
+Следовательно, в силу \logicref{thm:kiv-completeness}{полноты КИВ} он доказуем:
 \[
 \vdash_{\mathrm{КИВ}}
 ((\alpha\to\beta)\to\alpha)\to\alpha.
@@ -1178,7 +1315,7 @@ modus ponens сохраняет истинность: если
 только аксиомы КИВ. Обобщим понятие доказательства, разрешив использовать
 дополнительные гипотезы.
 
-\textbf{Определение.}
+\definitionheading
 Пусть \(\Gamma\) --- множество высказываний.
 \textbf{Доказательством высказывания \(\beta\) из множества гипотез
 \(\Gamma\)} называется конечная последовательность
@@ -1207,7 +1344,7 @@ modus ponens сохраняет истинность: если
 \vdash_{\mathrm{КИВ}}\beta.
 \]
 
-\textbf{Теорема о дедукции.}
+\theoremheading[О дедукции]\label{thm:kiv-deduction}
 Для любых множества высказываний \(\Gamma\) и высказываний
 \(\alpha,\beta\) выполняется
 \[
@@ -1219,7 +1356,7 @@ modus ponens сохраняет истинность: если
 Иными словами, гипотеза \(\alpha\) может быть перенесена из множества
 гипотез в доказываемое высказывание в качестве посылки импликации импликации.
 
-\textbf{Доказательство.}
+\proofheading
 
 Сначала докажем импликацию
 \[
@@ -1374,7 +1511,7 @@ modus ponens сохраняет истинность: если
 \]
 \qed
 
-\begin{lemma}[Об исключении допущения]
+\begin{lemma}[Об исключении допущения]\label{lem:assumption-elimination}
 Если
 \[
 \Gamma\cup\{\rho\}\vdash\alpha
@@ -1389,7 +1526,7 @@ modus ponens сохраняет истинность: если
 
 $\square$
 
-По теореме о дедукции из
+По \logicref{thm:kiv-deduction}{теореме о дедукции} из
 \[
 \Gamma\cup\{\rho\}\vdash\alpha
 \]
@@ -1476,7 +1613,7 @@ $\blacksquare$
 не правилами образования высказываний, а пониманием их обоснованности
 и набором допустимых принципов рассуждения.
 
-\textbf{Замечание.}
+\remarkheading
 При переходе от классического исчисления высказываний к
 интуиционистскому язык высказываний не изменяется. Пропозициональные
 переменные, логические связки и правила расстановки скобок остаются
@@ -1521,7 +1658,7 @@ $\blacksquare$
 \(\neg\alpha\) необходимо показать, что всякое предполагаемое
 доказательство \(\alpha\) приводит к противоречию.
 
-\textbf{Замечание.}
+\remarkheading
 Интуиционистская логика не утверждает, что каждое недоказанное
 высказывание ложно. Отсутствие доказательства \(\alpha\) и наличие
 доказательства \(\neg\alpha\) являются различными ситуациями.
@@ -1676,7 +1813,7 @@ $\blacksquare$
 логических связок. Теперь необходимо задать формальную дедуктивную
 часть интуиционистской логики.
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Интуиционистским исчислением высказываний} (\textbf{ИИВ})
  называется логическая система
 \[
@@ -1802,7 +1939,7 @@ modus ponens:
 \]
 
 
-\textbf{Теорема о дедукции для ИИВ} также верна в ИИВ и её доказательство идентично КИВ
+\inlinetheoremheading{о дедукции для ИИВ}\label{thm:iiv-deduction} также верна в ИИВ и её \logicref{thm:kiv-deduction}{доказательство идентично КИВ}
 
 \subsection{Связь ИИВ и КИВ}
 
@@ -1822,7 +1959,7 @@ modus ponens:
 \neg\alpha\to(\alpha\to\beta).
 \]
 
-\textbf{Теорема.}
+\theoremheading\label{thm:iiv-embeds-kiv}
 Всякое высказывание, доказуемое в ИИВ, доказуемо и в КИВ:
 \[
 \vdash_{\mathrm{ИИВ}}\alpha
@@ -1831,14 +1968,14 @@ modus ponens:
 \]
 
 
-\textbf{Обоснование.}
+\justificationheading
 Все схемы аксиом ИИВ являются общезначимыми в классической
 двузначной семантике. В частности, классически общезначима схема
 \[
 \neg\alpha\to(\alpha\to\beta).
 \]
 
-По полноте КИВ каждый экземпляр этой схемы доказуем в КИВ. Остальные
+По \logicref{thm:kiv-completeness}{полноте КИВ} каждый экземпляр этой схемы доказуем в КИВ. Остальные
 схемы ИИВ совпадают с соответствующими схемами КИВ.
 
 Правило modus ponens также является общим для обоих исчислений.
@@ -1855,7 +1992,7 @@ modus ponens:
 \textbf{Обратное включение не выполняется:}
 Существуют высказывания, доказуемые в КИВ, но не доказуемые в ИИВ.
 
-\textbf{Замечание.}
+\remarkheading
 Это различие не означает, что высказывания, не доказуемые в ИИВ,
 объявляются ложными. Оно означает лишь, что для них не существует
 универсального конструктивного доказательства средствами ИИВ.
@@ -1876,7 +2013,7 @@ modus ponens:
 \]
 
 
-\textbf{Замечание} Вместо закона снятия двойного отрицания можно добавить один из других
+\remarkheading Вместо закона снятия двойного отрицания можно добавить один из других
 классических принципов, например:
 
 \begin{itemize}
@@ -1966,7 +2103,7 @@ modus ponens:
 \]
 --- множество всех подмножеств \(X\).
 
-\textbf{Определение.}
+\definitionheading\label{def:topology}
 \textbf{Топологией} на множестве \(X\) называется семейство
 \[
 \Omega\subseteq\mathcal P(X),
@@ -2007,7 +2144,7 @@ modus ponens:
 \]
 называется \textbf{топологическим пространством}.
 
-\textbf{Замечание.}
+\remarkheading
 Из определения следует, что открытые множества замкнуты относительно
 произвольных объединений, но только конечных пересечений.
 
@@ -2076,7 +2213,7 @@ modus ponens:
 
 \subsubsection{Замкнутые множества}
 
-\textbf{Определение.}
+\definitionheading
 Подмножество \(F\subseteq X\) называется
 \textbf{замкнутым}, если его дополнение открыто:
 \[
@@ -2096,7 +2233,7 @@ X
 
 \subsubsection{Внутренние точки и внутренность множества}
 
-\textbf{Определение.}
+\definitionheading
 Точка \(x\in A\subseteq X\) называется
 \textbf{внутренней точкой} множества \(A\), если существует открытое
 множество \(U\in\Omega\), для которого
@@ -2108,7 +2245,7 @@ x\in U\subseteq A.
 с ней множество \(A\) содержит некоторую открытую окрестность этой
 точки.
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Внутренностью} множества \(A\subseteq X\) называется множество
 всех внутренних точек \(A\).
 
@@ -2179,7 +2316,7 @@ A\subseteq B
 \operatorname{Int}(A)=A.
 \]
 
-\textbf{Пример.}
+\exampleheading
 В обычной топологии на \(\mathbb R\)
 \[
 \operatorname{Int}([0,1])=(0,1),
@@ -2205,7 +2342,7 @@ A\subseteq B
 \]
 --- топологические пространства.
 
-\textbf{Определение.}
+\definitionheading
 Функция
 \[
 f:X\to Y
@@ -2231,7 +2368,7 @@ f^{-1}[V]
 f^{-1}[\Omega_Y]\subseteq\Omega_X.
 \]
 
-\textbf{Замечание.}
+\remarkheading
 В определении непрерывности рассматривается именно прообраз открытого
 множества, а не его образ. Образ открытого множества при непрерывном
 отображении не обязан быть открытым.
@@ -2254,7 +2391,7 @@ g\circ f:X\to Z
 \]
 также непрерывна.
 
-\textbf{Пример.}
+\exampleheading
 Функция
 \[
 f:\mathbb R\to\mathbb R,
@@ -2273,7 +2410,7 @@ f^{-1}[(1,4)]
 
 \subsubsection{Покрытия и компактность}
 
-\textbf{Определение.}
+\definitionheading
 Семейство множеств
 \[
 \{U_i\}_{i\in I}
@@ -2286,7 +2423,7 @@ A\subseteq\bigcup_{i\in I}U_i.
 Если все \(U_i\) открыты, то это семейство называется
 \textbf{открытым покрытием}.
 
-\textbf{Определение.}
+\definitionheading
 Топологическое пространство
 \[
 \langle X,\Omega\rangle
@@ -2318,7 +2455,7 @@ U_{i_1}\cup\cdots\cup U_{i_n}.
 Эквивалентно, из всякого открытого покрытия \(A\) открытыми
 множествами пространства \(X\) можно выбрать конечное подпокрытие.
 
-\textbf{Пример.}
+\exampleheading
 Замкнутый отрезок
 \[
 [a,b]\subseteq\mathbb R
@@ -2335,7 +2472,7 @@ U_{i_1}\cup\cdots\cup U_{i_n}.
 
 \subsubsection{Связность}
 
-\textbf{Определение.}
+\definitionheading
 Топологическое пространство
 \[
 \langle X,\Omega\rangle
@@ -2369,7 +2506,7 @@ X=U\cup V.
 X.
 \]
 
-\textbf{Пример.}
+\exampleheading
 Пространство \(\mathbb R\) с обычной топологией связно.
 
 Пространство
@@ -2398,7 +2535,7 @@ X\cap Y\neq\varnothing,
 
 Чтобы сохранить происхождение элементов, используется отмеченное (дизъюнктное) объединение.
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Отмеченным объединением} множеств \(X\) и \(Y\) называется
 множество
 \[
@@ -2441,7 +2578,7 @@ X=Y,
 \iota_i(x)=(x,i).
 \]
 
-\textbf{Определение.}
+\definitionheading
 Пусть каждое \(X_i\) является топологическим пространством с
 топологией \(\Omega_i\).
 
@@ -2504,7 +2641,7 @@ V=\Omega.
 --- топологическое пространство, а \(P\) --- множество всех
 пропозициональных переменных.
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Топологической оценкой} называется функция
 \[
 v:P\to\Omega,
@@ -2519,7 +2656,7 @@ v(A)=U,
 то \(U\) понимается как область пространства, в которой
 пропозициональная переменная \(A\) подтверждена.
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Топологической моделью} называется тройка
 \[
 \mathcal M
@@ -2777,7 +2914,7 @@ U\cap\llbracket\alpha\rrbracket_v
 
 \subsubsection{Истинность в точке и истинность в модели}
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется
 \textbf{истинным в точке} \(x\in X\) топологической модели
 \(\mathcal M=\langle X,\Omega,v\rangle\), если
@@ -2797,7 +2934,7 @@ x\in\llbracket\alpha\rrbracket_v.
 x\in\llbracket\alpha\rrbracket_v.
 \]
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется
 \textbf{истинным в топологической модели}
 \(\mathcal M=\langle X,\Omega,v\rangle\), если оно истинно во всех
@@ -2815,7 +2952,7 @@ x\in\llbracket\alpha\rrbracket_v.
 \llbracket\alpha\rrbracket_v=X.
 \]
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется
 \textbf{общезначимым в топологической семантике}, если оно истинно во
 всех топологических моделях:
@@ -2834,7 +2971,7 @@ x\in\llbracket\alpha\rrbracket_v.
 
 
 
-\textbf{Пример.}
+\exampleheading
 Рассмотрим топологическое пространство
 \[
 X=\{1,2\},
@@ -2914,7 +3051,7 @@ X\setminus\llbracket A\rrbracket_v
 \mathcal M\not\models\neg A.
 \]
 
-\textbf{Замечание.}
+\remarkheading
 Хотя \(A\) не подтверждено в точке \(1\), это ещё не означает, что
 в ней подтверждено \(\neg A\). Для подтверждения отрицания требуется
 открытая область, в которой \(A\) невозможно, но такой области вокруг
@@ -3087,7 +3224,7 @@ v(A)
 
 \subsection{Частично упорядоченные множества}
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Частичным порядком} на множестве \(X\) называется бинарное
 отношение
 \[
@@ -3197,7 +3334,7 @@ a\leq c\leq d,
 \]
 --- частично упорядоченное множество, а \(a,b\in X\).
 
-\textbf{Определение.}
+\definitionheading
 Элемент \(c\in X\) называется \textbf{общей верхней гранью}
 элементов \(a\) и \(b\), если
 \[
@@ -3206,7 +3343,7 @@ a\leq c
 b\leq c.
 \]
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Супремумом} элементов \(a\) и \(b\) называется наименьшая
 из их общих верхних граней.
 
@@ -3233,7 +3370,7 @@ a\vee b\leq c.
 \]
 
 
-\textbf{Определение.}
+\definitionheading
 Элемент \(c\in X\) называется \textbf{общей нижней гранью}
 элементов \(a\) и \(b\), если
 \[
@@ -3242,7 +3379,7 @@ c\leq a
 c\leq b.
 \]
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Инфимумом} элементов \(a\) и \(b\) называется наибольшая
 из их общих нижних граней.
 
@@ -3270,7 +3407,7 @@ c\leq a\wedge b.
 
 \subsection{Решётка}
 
-\textbf{Определение.}
+\definitionheading
 Частично упорядоченное множество
 \[
 \langle X,\leq\rangle
@@ -3443,7 +3580,7 @@ a\mid b.
 Для интерпретации интуиционистской логики необходимо дополнительно
 определить импликацию.
 
-\textbf{Определение.}
+\definitionheading\label{def:relative-pseudocomplement}
 \textbf{Относительным псевдодополнением} элемента \(a\) относительно
 элемента \(b\) называется наибольший элемент множества
 \[
@@ -3788,7 +3925,7 @@ a\vee b.
 \]
 --- решётка.
 
-\textbf{Определение.}
+\definitionheading
 Элемент \(0\in L\) называется \textbf{наименьшим элементом} решётки,
 если
 \[
@@ -3800,7 +3937,7 @@ a\vee b.
 Наименьший элемент, если он существует, единственен.
 
 
-\textbf{Определение.}
+\definitionheading
 Элемент \(1\in L\) называется \textbf{наибольшим элементом} решётки,
 если
 \[
@@ -3812,7 +3949,7 @@ a\leq1.
 Наибольший элемент, если он существует, единственен.
 
 
-\textbf{Определение.}
+\definitionheading
 Решётка, имеющая наименьший элемент \(0\), называется
 \textbf{ограниченной снизу}.
 
@@ -3886,13 +4023,13 @@ a\vee1=1.
 
 \end{enumerate}
 
-\textbf{Замечание.}
+\remarkheading
 Всякая непустая конечная решётка имеет как наименьший, так и
 наибольший элемент.
 
 \subsubsection{Дистрибутивные решётки}
 
-\textbf{Определение.}
+\definitionheading
 Решётка называется \textbf{дистрибутивной}, если для любых
 \(a,b,c\in L\) выполняются равенства
 \[
@@ -4025,22 +4162,22 @@ a\wedge(b\vee c)
 
 \subsubsection{Импликативная решётка}
 
-\textbf{Определение.}
+\definitionheading\label{def:implicative-lattice}
 Решётка называется \textbf{импликативной}, если для любой пары её элементов определено соответствующее псевдодополнение 
 
 
-\textbf{Лемма.}
+\lemmaheading\label{lem:implicative-lattice-top}
 Всякая импликативная решётка имеет наибольший элемент \(1\).
 
 
-\textbf{Доказательство.}
-по определению импликативной решетки - это струтктура где для любого \[a,b\] определено псевдодополнение.
+\proofheading
+по \logicref{def:implicative-lattice}{определению импликативной решетки} - это струтктура где для любого \[a,b\] определено псевдодополнение.
 Рассмотрим \[a \to a\], оно существует из-за сво-ва имплекативности и из-за него же получаем то что для любого \[x\]
 будет верно \[a\wedge x\leq a\]
 Следовательно получаем все упорядоченное множество в котором есть наиболльший элемент
 
 
-\textbf{Лемма.}
+\lemmaheading\label{lem:implicative-lattice-distributive}
 Всякая импликативная решётка является дистрибутивной.
 
 
@@ -4062,11 +4199,11 @@ a\wedge(b\vee c)
 
 \subsection{Псевдобулевы алгебры}
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Псевдобулевой алгеброй (алгеброй Гейтинга)} называется импликативная решётка,
 имеющая наименьший элемент \(0\).
 
-Поскольку всякая импликативная решётка имеет наибольший элемент,
+Поскольку \logicref{lem:implicative-lattice-top}{всякая импликативная решётка имеет наибольший элемент},
 в псевдобулевой алгебре существуют оба выделенных элемента:
 \[
 0\leq a\leq1
@@ -4078,14 +4215,14 @@ a\wedge(b\vee c)
 
 \subsubsection{Отрицание}
 
-\textbf{Определение.}
+\definitionheading
 Отрицанием элемента \(a\) псевдобулевой алгебры называется
 псевдодополнение \(a\) относительно \(0\):
 \[
 \neg a=a\to0.
 \]
 
-По определению псевдодополнения \(\neg a\) является наибольшим
+По \logicref{def:relative-pseudocomplement}{определению псевдодополнения} \(\neg a\) является наибольшим
 элементом множества
 \[
 \{x\mid a\wedge x\leq0\}.
@@ -4123,7 +4260,7 @@ a\vee\neg a=1.
 псевдодополнением.
 
 
-\textbf{Лемма.}
+\lemmaheading\label{lem:open-sets-heyting}
 Пусть
 \[
 \langle X,\Omega\rangle
@@ -4134,7 +4271,7 @@ a\vee\neg a=1.
 \]
 является псевдобулевой алгеброй.
 
-\textbf{Доказательство.}
+\proofheading
 Ранее было показано, что открытые множества образуют ограниченную
 дистрибутивную решётку, в которой
 \[
@@ -4289,7 +4426,7 @@ U\to\varnothing
 
 \subsection{Булевы алгебры}
 
-\textbf{Определение.}
+\definitionheading\label{def:boolean-algebra}
 \textbf{Булевой алгеброй} называется псевдобулева алгебра, в которой для каждого элемента \(a\) существует элемент
 \(\neg a\), удовлетворяющий равенствам
 \[
@@ -4306,14 +4443,14 @@ a\vee\neg a=1.
 \neg\neg a=a.
 \]
 
-\textbf{Лемма.}
+\lemmaheading
 Решётка
 \[
 \langle\mathcal P(X),\subseteq\rangle
 \]
 является булевой алгеброй.
 
-\textbf{Доказательство.}
+\proofheading
 Ранее было показано, что
 \[
 \langle\mathcal P(X),\subseteq\rangle
@@ -4477,7 +4614,7 @@ X.
 Для ИИВ в качестве множества значений рассматривается псевдобулева
 алгебра, а для КИВ --- булева алгебра.
 
-\textbf{Определение.}
+\definitionheading
 Пусть каждой пропозициональной переменной \(A\) сопоставлен некоторый
 элемент выбранной алгебры:
 \[
@@ -4568,7 +4705,7 @@ a\to a=1.
 элементу \(0\), а класс безусловно доказуемых высказываний ---
 элементу \(1\).
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется \textbf{истинным при
 алгебраической оценке} \(v\), если
 \[
@@ -4577,7 +4714,7 @@ a\to a=1.
 
 Иными словами, наибольший элемент алгебры является абсолютной истиной
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется \textbf{общезначимым в выбранной
 алгебре}, если
 \[
@@ -4587,7 +4724,7 @@ a\to a=1.
 
 \subsubsection{Корректность ИИВ относительно псевдобулевых алгебр}
 
-\textbf{Теорема.}
+\theoremheading\label{thm:iiv-heyting-soundness}
 Пусть \(H\) --- произвольная псевдобулева алгебра, а \(v\) ---
 согласованная оценка высказываний в \(H\).
 
@@ -4659,7 +4796,7 @@ a\wedge(a\to b)\leq b.
 
 \subsubsection{Корректность КИВ относительно булевых алгебр}
 
-\textbf{Теорема.}
+\theoremheading\label{thm:kiv-boolean-soundness}
 Пусть \(B\) --- произвольная булева алгебра, а \(v\) ---
 согласованная оценка высказываний в \(B\).
 
@@ -4676,7 +4813,7 @@ a\wedge(a\to b)\leq b.
 наибольшее значение при любой оценке в любой булевой алгебре.
 
 \textbf{Идея доказательства.}
-Как было показано ранее, всякая булева алгебра является
+Как было показано ранее, \logicref{def:boolean-algebra}{всякая булева алгебра} является
 псевдобулевой. Поэтому все операции ИИВ определены и в булевой
 алгебре.
 
@@ -4703,7 +4840,7 @@ Modus ponens сохраняет значение \(1\) по тем же прич
 значение \(1\).
 \qed
 
-\textbf{Замечание.}
+\remarkheading
 Доказанные теоремы выражают только \textbf{корректность}
 алгебраической семантики:
 \[
@@ -4759,7 +4896,7 @@ L_{\mathrm{ИВ}}
 
 \subsubsection{Предпорядок на высказываниях}
 
-\textbf{Определение.}
+\definitionheading
 Для высказываний \(\alpha,\beta\in L_{\mathrm{ИВ}}\) положим
 \[
 \alpha\preccurlyeq\beta
@@ -4767,7 +4904,7 @@ L_{\mathrm{ИВ}}
 \alpha\vdash_{\mathrm{ИИВ}}\beta.
 \]
 
-По теореме о дедукции это равносильно условию
+По \logicref{thm:iiv-deduction}{теореме о дедукции} это равносильно условию
 \[
 \vdash_{\mathrm{ИИВ}}\alpha\to\beta.
 \]
@@ -4785,7 +4922,7 @@ L_{\mathrm{ИВ}}
 
 \subsubsection{Эквивалентность высказываний}
 
-\textbf{Определение.}
+\definitionheading
 Положим
 \[
 \alpha\approx\beta
@@ -4806,7 +4943,7 @@ L_{\mathrm{ИВ}}
 \beta\vdash_{\mathrm{ИИВ}}\alpha.
 \]
 
-По теореме о дедукции:
+По \logicref{thm:iiv-deduction}{теореме о дедукции}:
 \[
 \alpha\approx\beta
 \quad\Longleftrightarrow\quad
@@ -4825,7 +4962,7 @@ L_{\mathrm{ИВ}}
 
 Отношение \(\approx\) является отношением эквивалентности.
 
-\textbf{Определение.}
+\definitionheading
 Классом эквивалентности высказывания \(\alpha\) называется множество
 \[
 [\alpha]
@@ -4848,7 +4985,7 @@ A\to(B\to A),
 \ldots
 \]
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Алгеброй Линденбаума ИИВ} называется множество классов
 эквивалентности
 \[
@@ -5029,10 +5166,10 @@ A\mathbin{\&}\neg A
 
 \subsubsection{Псевдобулевость алгебры Линденбаума ИИВ}
 
-\textbf{Теорема.}
+\theoremheading\label{thm:iiv-lindenbaum-heyting}
 Алгебра Линденбаума ИИВ является псевдобулевой алгеброй.
 
-\textbf{Доказательство.}
+\proofheading
 
 Сначала покажем, что операции \(\wedge\) и \(\vee\) действительно
 задают инфимум и супремум классов.
@@ -5170,7 +5307,7 @@ A\mathbin{\&}\neg A
 \beta.
 \]
 
-По теореме о дедукции:
+По \logicref{thm:iiv-deduction}{теореме о дедукции}:
 \[
 \gamma
 \vdash_{\mathrm{ИИВ}}
@@ -5252,10 +5389,10 @@ L_{\mathrm{ИВ}}/{\approx_{\mathrm{КИВ}}}.
 
 Операции и порядок определяются так же, как для ИИВ.
 
-\textbf{Теорема.}
+\theoremheading\label{thm:kiv-lindenbaum-boolean}
 Алгебра Линденбаума КИВ является булевой алгеброй.
 
-\textbf{Доказательство.}
+\proofheading
 Как и в случае ИИВ, алгебра Линденбаума КИВ является псевдобулевой.
 
 Кроме того, в КИВ доказуем закон исключённого третьего:
@@ -6034,14 +6171,14 @@ w\leqslant u.
 Таким образом, порядок состояний описывает не течение физического
 времени, а возможные направления расширения информации.
 
-\textbf{Замечание.}
+\remarkheading
 Модель Крипке не предполагает, что всякое высказывание когда-нибудь
 обязательно будет доказано или опровергнуто. Некоторое высказывание
 может оставаться неустановленным во всех рассматриваемых состояниях.
 
 \subsubsection{Шкала Крипке}
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Шкалой Крипке} называется частично упорядоченное множество
 \[
 \langle W,\leqslant\rangle,
@@ -6076,7 +6213,7 @@ w\leqslant w,
 w\in{\uparrow}w.
 \]
 
-\textbf{Замечание.}
+\remarkheading
 Шкала Крипке не обязана быть деревом. Деревья представляют собой
 особенно наглядный частный случай частично упорядоченных множеств,
 но в общем определении допускаются произвольные частичные порядки.
@@ -6121,7 +6258,7 @@ u\Vdash A.
 Иначе говоря, если пропозициональная переменная уже установлена, то
 она остаётся установленной при дальнейшем расширении информации.
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Моделью Крипке} для ИИВ называется тройка
 \[
 \mathcal M
@@ -6135,7 +6272,7 @@ u\Vdash A.
     \item \(\Vdash\) ---  отношение вынуждения
 \end{itemize}
 
-\textbf{Замечание.}
+\remarkheading
 Запись
 \[
 w\nVdash A
@@ -6239,14 +6376,14 @@ u\nVdash\alpha.
 
 \subsection{Истинность и общезначимость}
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется \textbf{истинным в мире \(w\)}
 модели Крипке \(\mathcal M\), если
 \[
 w\Vdash\alpha.
 \]
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется \textbf{истинным в модели Крипке}
 \(\mathcal M=\langle W,\leqslant,\Vdash\rangle\), если оно
 вынуждается во всех мирах этой модели:
@@ -6258,7 +6395,7 @@ w\Vdash\alpha.
 w\Vdash\alpha.
 \]
 
-\textbf{Определение.}
+\definitionheading
 Высказывание \(\alpha\) называется
 \textbf{общезначимым в семантике Крипке}, если оно истинно во всех
 моделях Крипке:
@@ -6489,7 +6626,7 @@ P\lor\neg P,
 ((P\to Q)\to P)\to P.
 \]
 
-В силу корректности ИИВ относительно моделей Крипке ни один из этих
+В силу \logicref{thm:kripke-soundness}{корректности ИИВ относительно моделей Крипке} ни один из этих
 принципов не доказуем в ИИВ.
 
 \subsection{Связь моделей Крипке с топологией}
@@ -6610,8 +6747,8 @@ w\in W
 \[
 \Omega_{\leqslant}
 \]
-всех открытых множеств полученной топологии образует псевдобулеву
-алгебру относительно включения.
+всех открытых множеств полученной топологии \logicref{lem:open-sets-heyting}{образует псевдобулеву
+алгебру} относительно включения.
 
 В этой алгебре:
 \[
@@ -6686,7 +6823,7 @@ w\in W
 
 \subsection{Корректность ИИВ относительно моделей Крипке}
 
-\textbf{Теорема о корректности.}
+\theoremheading[О корректности относительно моделей Крипке]\label{thm:kripke-soundness}
 Если высказывание \(\alpha\) доказуемо в ИИВ, то оно общезначимо во
 всех моделях Крипке:
 \[
@@ -6702,7 +6839,7 @@ w\in W
 \Gamma\Vdash_{\mathrm{Kr}}\alpha.
 \]
 
-\textbf{Доказательство.}
+\proofheading
 Пусть
 \[
 \mathcal M=\langle W,\leqslant,\Vdash\rangle
@@ -6746,7 +6883,7 @@ w\in W
 \neg\llbracket\alpha\rrbracket.
 \]
 
-Ранее была доказана корректность ИИВ относительно всех
+Ранее была доказана \logicref{thm:iiv-heyting-soundness}{корректность ИИВ} относительно всех
 псевдобулевых алгебр. Поэтому для всякого доказуемого в ИИВ
 высказывания \(\alpha\)
 \[
@@ -6775,7 +6912,7 @@ w\Vdash\alpha.
 \]
 \hfill\(\square\)
 
-\textbf{Замечание.}
+\remarkheading
 Утверждение о корректности не означает, что всякое высказывание
 истинно во всякой модели Крипке. Оно означает, что в каждой модели
 Крипке вынуждаются все высказывания, доказуемые в ИИВ.
@@ -6784,7 +6921,7 @@ w\Vdash\alpha.
 
 Для семантики Крипке верно и обратное утверждение.
 
-\textbf{Теорема о полноте.}
+\theoremheading[О полноте относительно моделей Крипке]\label{thm:kripke-completeness}
 Если высказывание \(\alpha\) общезначимо во всех моделях Крипке, то
 оно доказуемо в ИИВ:
 \[
@@ -6900,12 +7037,12 @@ T\nVdash\alpha.
 
 
 \section{Силлогизмы}
-\textbf{Определение.}
+\definitionheading
 \textbf{Силлогизмом} называется умозаключение, в котором из данных
 суждений получается некоторое заключение.
 
 \subsection{Категорические силлогизмы}
-\textbf{Определение.}
+\definitionheading
 \textbf{Категорическим силлогизмом} называется дедуктивное
 рассуждение, состоящее из трёх категорических высказываний:
 двух посылок и заключения.
@@ -6926,7 +7063,7 @@ T\nVdash\alpha.
 Первые два высказывания называются \textbf{посылками}, а третье ---
 \textbf{заключением}.
 
-\textbf{Определение.}
+\definitionheading
 Понятия, входящие в состав категорического силлогизма, называются
 \textbf{терминами силлогизма}.
 
@@ -7169,7 +7306,7 @@ S\setminus P\neq\varnothing
 
 \subsection{Квадрат оппозиций}
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Квадратом оппозиций} называется схема логических отношений
 между категорическими высказываниями типов \(A,E,I,O\), имеющими
 одни и те же термины \(S\) и \(P\).
@@ -7297,14 +7434,14 @@ E\longrightarrow O.
 \text{Некоторые }S\text{ не суть }P.
 \]
 
-\textbf{Замечание.}
+\remarkheading
 Классический квадрат оппозиций предполагает существование хотя бы
 одного элемента множества \(S\). В дальнейшем это предположение
 будет рассмотрено отдельно.
 
 \subsection{Фигуры силлогизма}
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Фигурой силлогизма} называется форма силлогизма,
 описывающая положение среднего термина \(M\) в его посылках.
 
@@ -7428,7 +7565,7 @@ A,\qquad E,\qquad I,\qquad O.
 
 \subsection{Модус силлогизма}
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Модусом силлогизма} называется последовательность,
 описывающая виды большей посылки, меньшей посылки и заключения, где
 каждый вид задаётся одной из букв
@@ -7484,7 +7621,7 @@ S-P,
 AAA\text{-}1.
 \]
 
-\textbf{Определение.}
+\definitionheading
 \textbf{Правильным модусом} называется модус, который гарантирует
 истинность заключения при истинности обеих посылок.
 
@@ -7612,9 +7749,6 @@ AAA\text{-}1
 
 
 
-\chapter*{Глава 4 покрывает курс Р.Попкова "Между алгеброй и логикой"}
-\addcontentsline{toc}{chapter}{Глава 4 покрывает курс Р.Попкова "Между алгеброй и логикой"}
-
 \chapter{Теория моделей}
 
 \section{Основы теории моделей}
@@ -7639,7 +7773,7 @@ $L$-структура $\mathfrak{A}$ состоит из множества $A$
     \item Для каждого символа константы $c$ интерпретация — это элемент носителя:
     \[ c^{\mathfrak{A}} \in A \]
 \end{itemize}
-\textbf{Замечание.}
+\remarkheading
 Верхний индекс $\mathfrak A$ указывает, что рассматривается интерпретация соответствующего символа языка в структуре $\mathfrak A$.
 
 Следует различать символ языка и его интерпретацию.
@@ -7742,6 +7876,7 @@ R^{\mathfrak A}
 \subsection{Вложения}
 
 Пусть $\mathfrak{A}$ и $\mathfrak{B}$ — $L$-структуры. 
+\definitionheading\label{def:embedding}
 \textbf{Вложение} $\mathfrak{A}$ в $\mathfrak{B}$ — это инъективная функция $\pi: A \to B$, такая что:
 
 \begin{enumerate}
@@ -7764,6 +7899,7 @@ $\mathbb{R}_{ring} \hookrightarrow \mathbb{C}_{ring}$ через $\pi: a \mapsto
 \end{itemize}
 
 
+\definitionheading\label{def:isomorphism}
 \textbf{Изоморфизм:}
 
 $\mathfrak{A}$ и $\mathfrak{B}$ изоморфны, если существует вложение
@@ -7788,7 +7924,7 @@ $\mathfrak{A}$ и $\mathfrak{B}$ изоморфны, если существуе
 
 Смысл: структуры отличаются только обозначениями элементов. Все отношения, функции и константы сохраняются.
 
-\textbf{Пример:}
+\exampleheading
 
 Рассмотрим структуры
 \[
@@ -7887,7 +8023,7 @@ n=\pm1.
 
 \subsection{Термы}
 
-\textbf{Определение:} Термы — это строки символов, которые относятся к константам $L$-структуры или функциям.
+\definitionheading Термы — это строки символов, которые относятся к константам $L$-структуры или функциям.
 
 \textbf{Примеры для $L_{ring}$:} 
 $0, 1+1, -((1+1)+1), (x \cdot (1+1)), x+y, \dots$ \\
@@ -7921,7 +8057,7 @@ $0, 1+1, -((1+1)+1), (x \cdot (1+1)), x+y, \dots$ \\
     \[ t^{\mathfrak{A}}(\bar{x}) = f^{\mathfrak{A}}(t_1^{\mathfrak{A}}(\bar{x}), \dots, t_n^{\mathfrak{A}}(\bar{x})) \]
 \end{enumerate}
 
-\textbf{Пример.}
+\exampleheading
 
 Рассмотрим структуру
 \[
@@ -7950,7 +8086,7 @@ t^{\mathfrak{A}}:\mathbb{Z}\to\mathbb{Z},
 t^{\mathfrak{A}}(x)=x+2.
 \]
 
-\textbf{Пример.}
+\exampleheading
 
 Пусть
 \[
@@ -7982,7 +8118,7 @@ t^{\mathfrak{A}}(2,3)=2+3=5.
 
 \subsection{Истинность формул в структуре}
 
-\textbf{Лемма о термах}
+\lemmaheading[О термах]\label{lem:terms-under-embedding}
 
 Пусть
 \[
@@ -8003,7 +8139,7 @@ t^{\mathfrak B}\bigl(\pi(\bar a)\bigr),
 \pi(\bar a)=(\pi(a_1),\ldots,\pi(a_r)).
 \]
 
-\textbf{Доказательство.}
+\proofheading
 $\square$
 
 Докажем утверждение индукцией по построению терма $t$.
@@ -8075,7 +8211,7 @@ $\blacksquare$ \vspace{5mm}
 Пусть $\varphi$ — $L$-формула, а $\mathfrak{A}$ — $L$-структура. 
 Для формулы со свободными переменными $\bar{x} = (x_1, \dots, x_n)$ мы используем кортеж параметров $\bar{a} = (a_1, \dots, a_n)$, где каждый $a_i \in A$ (подставляем вместо х).
 
-\textbf{Определение:} Запись $\mathfrak{A} \models \varphi[\bar{a}]$ означает, что формула $\varphi$ \textbf{истинна} в структуре $\mathfrak{A}$ при данной интерпретации переменных (или что $\mathfrak{A}$ является \textbf{моделью} для $\varphi$).
+\definitionheading\label{def:fo-satisfaction} Запись $\mathfrak{A} \models \varphi[\bar{a}]$ означает, что формула $\varphi$ \textbf{истинна} в структуре $\mathfrak{A}$ при данной интерпретации переменных (или что $\mathfrak{A}$ является \textbf{моделью} для $\varphi$).
 
 Определение строится индуктивно по структуре формулы:
 
@@ -8138,7 +8274,7 @@ $\blacksquare$ \vspace{5mm}
 
 В этом случае говорят, что $\mathfrak A$ является моделью множества предложений $\Sigma$.
 
-\textbf{Пример.}
+\exampleheading
 
 Пусть $\Sigma_1$ — множество аксиом групп. Тогда
 \[
@@ -8158,7 +8294,7 @@ S_3\not\models \Sigma_2,
 \]
 поскольку группа $S_3$ не является абелевой.
 \par\medskip
-\textbf{Лемма.}
+\lemmaheading\label{lem:atomic-formulas-under-embedding}
 
 Пусть
 \[
@@ -8177,7 +8313,7 @@ S_3\not\models \Sigma_2,
 \mathfrak B\models \varphi(\pi(\bar a))
 \]
 
-\textbf{Доказательство.} $\square$
+\proofheading $\square$
 
 Достаточно рассмотреть два вида атомарных формул.
 
@@ -8197,7 +8333,7 @@ R(t_1(\bar x),\ldots,t_r(\bar x)).
 \beta_i=t_i^{\mathfrak B}(\pi(\bar a)).
 \]
 
-По лемме о термах
+По \logicref{lem:terms-under-embedding}{лемме о термах}
 \[
 \pi(\alpha_i)=\beta_i
 \]
@@ -8212,7 +8348,7 @@ R(t_1(\bar x),\ldots,t_r(\bar x)).
 \bar \beta=(\beta_1,\ldots,\beta_r).
 \]
 
-По определению истинности атомарной формулы
+По \logicref{def:fo-satisfaction}{определению истинности атомарной формулы}
 \[
 \mathfrak A\models R(t_1(\bar a),\ldots,t_r(\bar a))
 \]
@@ -8249,7 +8385,7 @@ R(t_1(\bar x),\ldots,t_r(\bar x)).
 t_1(\bar x)=t_2(\bar x).
 \]
 
-По определению истинности равенства
+По \logicref{def:fo-satisfaction}{определению истинности равенства}
 \[
 \mathfrak A\models (t_1=t_2)(\bar a)
 \]
@@ -8265,7 +8401,7 @@ t_1^{\mathfrak A}(\bar a)=t_2^{\mathfrak A}(\bar a).
 \pi(t_2^{\mathfrak A}(\bar a)).
 \]
 
-По лемме о термах это равносильно
+По \logicref{lem:terms-under-embedding}{лемме о термах} это равносильно
 \[
 t_1^{\mathfrak B}(\pi(\bar a))
 =
@@ -8290,7 +8426,7 @@ t_2^{\mathfrak B}(\pi(\bar a)).
 
 $\blacksquare$
 
-\begin{lemma}
+\begin{lemma}\label{lem:isomorphism-invariance}
 Пусть
 \[
 \pi:\mathfrak A\to\mathfrak B
@@ -8316,7 +8452,7 @@ $\blacksquare$
 \begin{proof}
 Докажем утверждение структурной индукцией по построению формулы $\varphi$.
 
-База индукции — атомарные формулы. Если $\varphi$ атомарна, то утверждение уже доказано в предыдущей лемме:
+База индукции — атомарные формулы. Если $\varphi$ атомарна, то утверждение уже доказано в \logicref{lem:atomic-formulas-under-embedding}{предыдущей лемме}:
 \[
 \mathfrak A\models \varphi(\bar a)
 \qquad
@@ -8331,7 +8467,7 @@ $\blacksquare$
 \[
 \varphi=\neg\psi.
 \]
-Тогда по определению истинности отрицания
+Тогда по \logicref{def:fo-satisfaction}{определению истинности отрицания}
 \[
 \mathfrak A\models \neg\psi(\bar a)
 \qquad
@@ -8360,7 +8496,7 @@ $\blacksquare$
 \[
 \varphi=\psi\wedge\theta.
 \]
-Тогда по определению истинности конъюнкции
+Тогда по \logicref{def:fo-satisfaction}{определению истинности конъюнкции}
 \[
 \mathfrak A\models(\psi\wedge\theta)(\bar a)
 \]
@@ -8376,7 +8512,7 @@ $\blacksquare$
 \qquad\text{и}\qquad
 \mathfrak B\models\theta(\pi(\bar a)).
 \]
-Следовательно, по определению истинности конъюнкции
+Следовательно, по \logicref{def:fo-satisfaction}{определению истинности конъюнкции}
 \[
 \mathfrak B\models(\psi\wedge\theta)(\pi(\bar a)).
 \]
@@ -8400,7 +8536,7 @@ $\blacksquare$
 \[
 \mathfrak A\models \exists x\,\psi(x,\bar a).
 \]
-По определению истинности квантора существования существует элемент $c\in A$, такой что
+По \logicref{def:fo-satisfaction}{определению истинности квантора существования} существует элемент $c\in A$, такой что
 \[
 \mathfrak A\models \psi(c,\bar a).
 \]
@@ -8698,7 +8834,7 @@ L_{ring}=\langle +,\cdot,-,0,1\rangle,
 \end{remark}
 
 \begin{remark}
-Из леммы о сохранении формул изоморфизмами следует, что изоморфизмы переводят определимые множества в определимые множества.
+Из \logicref{lem:isomorphism-invariance}{леммы о сохранении формул изоморфизмами} следует, что изоморфизмы переводят определимые множества в определимые множества.
 
 Если
 \[
@@ -9138,7 +9274,7 @@ S=
 \]
 Тогда $\pi:\mathfrak A\to\mathfrak A$ является $L$-изоморфизмом.
 
-По лемме о сохранении формул изоморфизмами для любого набора $\bar a\in A^n$ имеем
+По \logicref{lem:isomorphism-invariance}{лемме о сохранении формул изоморфизмами} для любого набора $\bar a\in A^n$ имеем
 \[
 \mathfrak A\models\varphi(\bar a)
 \qquad
@@ -9217,7 +9353,7 @@ S=
 \[
 \pi(\bar b)=\bar b.
 \]
-По лемме о сохранении формул изоморфизмами
+По \logicref{lem:isomorphism-invariance}{лемме о сохранении формул изоморфизмами}
 \[
 \mathfrak A\models\varphi(\bar a,\bar b)
 \qquad
@@ -9903,7 +10039,7 @@ $L$-формула называется \textbf{универсальной}, е�
 \[
 \mathfrak A\models\exists \bar y\,\psi(\bar a,\bar y).
 \]
-По определению истинности квантора существования существует набор
+По \logicref{def:fo-satisfaction}{определению истинности квантора существования} существует набор
 \[
 \bar b\in A^m
 \]
@@ -10099,7 +10235,7 @@ x=x
 
 Пусть $\mathcal C$ — класс $L$-структур.
 
-\begin{definition}
+\begin{definition}\label{def:theory-of-class}
 \textbf{Теорией класса структур} $\mathcal C$ называется множество всех $L$-предложений, истинных во всех структурах из $\mathcal C$:
 \[
 Th(\mathcal C)
@@ -10219,13 +10355,13 @@ Th(\mathcal C)\models\varphi.
 \varphi\in Th(\mathcal C).
 \]
 
-По определению $Th(\mathcal C)$ это значит, что нужно показать: $\varphi$ истинно во всех структурах из класса $\mathcal C$.
+По \logicref{def:theory-of-class}{определению $Th(\mathcal C)$} это значит, что нужно показать: $\varphi$ истинно во всех структурах из класса $\mathcal C$.
 
 Возьмём произвольную структуру
 \[
 \mathfrak A\in\mathcal C.
 \]
-По определению $Th(\mathcal C)$ каждое предложение из $Th(\mathcal C)$ истинно в $\mathfrak A$. Поэтому
+По \logicref{def:theory-of-class}{определению $Th(\mathcal C)$} каждое предложение из $Th(\mathcal C)$ истинно в $\mathfrak A$. Поэтому
 \[
 \mathfrak A\models Th(\mathcal C).
 \]
@@ -10981,7 +11117,7 @@ K\cong F.
 
 Обратное утверждение совсем не очевидно. Оно и является содержанием теоремы компактности.
 
-\begin{theorem}[Теорема компактности, локальная теорема Мальцева]
+\begin{theorem}[Теорема компактности, локальная теорема Мальцева]\label{thm:compactness}
 Пусть $\Sigma$ — множество $L$-предложений. Тогда $\Sigma$ выполнимо тогда и только тогда, когда $\Sigma$ конечно выполнимо.
 \end{theorem}
 
@@ -11083,7 +11219,7 @@ a\mapsto c_a.
 
 То есть существует некоторое расширение поля $K$, в котором выполнены все предложения из $\Sigma_0$.
 
-Следовательно, всякое конечное подмножество $\Sigma$ выполнимо. Значит, по теореме компактности всё множество $\Sigma$ выполнимо.
+Следовательно, всякое конечное подмножество $\Sigma$ выполнимо. Значит, по \logicref{thm:compactness}{теореме компактности} всё множество $\Sigma$ выполнимо.
 
 Пусть $M$ — модель $\Sigma$. Тогда $M$ является алгебраически замкнутым полем, содержащим копию поля $K$.
 
@@ -11105,7 +11241,7 @@ a\mapsto c_a.
 \end{proof}
 
 \begin{remark}
-Существование алгебраического замыкания можно доказывать и чисто алгебраически, например с помощью леммы Цорна.
+Существование алгебраического замыкания можно доказывать и чисто алгебраически, например с помощью \logicref{principle:zorn}{леммы Цорна}.
 
 Модельно-теоретический подход показывает, как теорема компактности позволяет строить модели бесконечных систем требований, проверяя только конечные фрагменты.
 \end{remark}
@@ -11425,7 +11561,7 @@ x_n\to a
 В этом фильтре большими считаются множества, дополнение к которым конечно.
 \end{example}
 
-\begin{example}[Главный фильтр, порождённый множеством]
+\begin{example}[Главный фильтр, порождённый множеством]\label{ex:principal-filter-generated}
 Пусть $J\subseteq I$ и $J\ne\varnothing$. Определим
 \[
 \mathcal F_J
@@ -11987,7 +12123,7 @@ I\setminus A.
 \]
 \end{remark}
 
-\begin{lemma}[Критерий ультрафильтра через максимальность]
+\begin{lemma}[Критерий ультрафильтра через максимальность]\label{lem:ultrafilter-maximality}
 Пусть $I$ — непустое множество, и пусть $\mathcal F$ — фильтр на $I$. Тогда следующие условия эквивалентны:
 \begin{enumerate}
     \item $\mathcal F$ является ультрафильтром;
@@ -12262,7 +12398,7 @@ I\setminus A\in\mathcal F.
 Максимальный фильтр такой возможности не допускает, поэтому он обязан быть ультрафильтром.
 \end{remark}
 
-\begin{remark}[Лемма Цорна]
+\begin{remark}[Лемма Цорна]\label{principle:zorn}
 В следующих рассуждениях используется лемма Цорна.
 
 Она утверждает: если в частично упорядоченном множестве всякая цепь имеет верхнюю грань, то в этом множестве существует максимальный элемент.
@@ -12270,7 +12406,7 @@ I\setminus A\in\mathcal F.
 Здесь цепью называется такое подмножество частично упорядоченного множества, в котором любые два элемента сравнимы.
 \end{remark}
 
-\begin{lemma}[Лемма о расширении фильтра до ультрафильтра]
+\begin{lemma}[Лемма о расширении фильтра до ультрафильтра]\label{lem:ultrafilter-extension}
 Пусть $I$ — непустое множество, и пусть $\mathcal F$ — фильтр на $I$. Тогда существует ультрафильтр $\mathcal U$ на $I$, такой что
 \[
 \mathcal F\subseteq\mathcal U.
@@ -12294,7 +12430,7 @@ I\setminus A\in\mathcal F.
 \mathcal F\in\mathfrak P.
 \]
 
-Применим лемму Цорна. Для этого нужно показать, что всякая цепь в $\mathfrak P$ имеет верхнюю грань в $\mathfrak P$.
+Применим \logicref{principle:zorn}{лемму Цорна}. Для этого нужно показать, что всякая цепь в $\mathfrak P$ имеет верхнюю грань в $\mathfrak P$.
 
 Пусть
 \[
@@ -12407,13 +12543,13 @@ A\cap B\in\mathcal G.
 \]
 и $\mathcal G$ является верхней гранью данной цепи.
 
-По лемме Цорна в $\mathfrak P$ существует максимальный элемент. Обозначим его через
+По \logicref{principle:zorn}{лемме Цорна} в $\mathfrak P$ существует максимальный элемент. Обозначим его через
 \[
 \mathcal U.
 \]
 Тогда $\mathcal U$ — максимальный фильтр на $I$, содержащий $\mathcal F$.
 
-По критерию ультрафильтра через максимальность, доказанному выше, $\mathcal U$ является ультрафильтром.
+По \logicref{lem:ultrafilter-maximality}{критерию ультрафильтра через максимальность}, доказанному выше, $\mathcal U$ является ультрафильтром.
 
 Следовательно, существует ультрафильтр $\mathcal U$ на $I$, такой что
 \[
@@ -12421,7 +12557,7 @@ A\cap B\in\mathcal G.
 \]
 \end{proof}
 
-\begin{lemma}[Существование неглавного ультрафильтра на бесконечном множестве]
+\begin{lemma}[Существование неглавного ультрафильтра на бесконечном множестве]\label{lem:free-ultrafilter-existence}
 Пусть $I$ — бесконечное множество. Тогда на $I$ существует неглавный ультрафильтр.
 \end{lemma}
 
@@ -12434,7 +12570,7 @@ A\cap B\in\mathcal G.
 \]
 Так как $I$ бесконечно, это действительно фильтр на $I$.
 
-По лемме о расширении фильтра до ультрафильтра существует ультрафильтр $\mathcal U$ на $I$, такой что
+По \logicref{lem:ultrafilter-extension}{лемме о расширении фильтра до ультрафильтра} существует ультрафильтр $\mathcal U$ на $I$, такой что
 \[
 \operatorname{cof}(I)\subseteq\mathcal U.
 \]
@@ -12499,7 +12635,7 @@ I\setminus\{a\}\in\mathcal U.
 \end{proof}
 
 \begin{remark}
-Существование неглавного ультрафильтра на бесконечном множестве доказывается с использованием леммы Цорна, то есть некоторой формы аксиомы выбора.
+Существование неглавного ультрафильтра на бесконечном множестве доказывается с использованием \logicref{principle:zorn}{леммы Цорна}, то есть некоторой формы аксиомы выбора.
 
 Поэтому такой ультрафильтр обычно не задаётся явно. Мы доказываем его существование, но не строим конкретный список всех множеств, которые в него входят.
 \end{remark}
@@ -12537,7 +12673,7 @@ I\setminus\{a\}\in\mathcal U.
 \quad
 \text{истинно на большом множестве координат}.
 \]
-Точное утверждение такого вида называется теоремой Лося.
+Точное утверждение такого вида называется \logicref{thm:los}{теоремой Лося}.
 \end{remark}
 
 \subsection{Прямое произведение носителей}
@@ -12593,7 +12729,7 @@ M_i=\mathbb R,
 \]
 зададим отношение $\sim_{\mathcal U}$ следующим образом.
 
-\begin{definition}
+\begin{definition}\label{def:ultraproduct-equivalence}
 Для
 \[
 f,g\in\prod_{i\in I}M_i
@@ -12784,7 +12920,7 @@ f_c\in\prod_{i\in I}M_i
 f_c(i)=c^{\mathcal M_i}.
 \]
 
-\begin{definition}
+\begin{definition}\label{def:ultraproduct-constant}
 Интерпретация константного символа $c$ в ультрапроизведении задаётся формулой
 \[
 c^{\prod_{i\in I}\mathcal M_i/\mathcal U}
@@ -12828,7 +12964,7 @@ h(i)
 F^{\mathcal M_i}(f_1(i),\ldots,f_n(i)).
 \]
 
-\begin{definition}
+\begin{definition}\label{def:ultraproduct-function}
 Интерпретация функционального символа $F$ в ультрапроизведении задаётся формулой
 \[
 F^{\prod_{i\in I}\mathcal M_i/\mathcal U}
@@ -12946,7 +13082,7 @@ R\in L
 R^{\mathcal M_i}\subseteq M_i^n.
 \]
 
-\begin{definition}
+\begin{definition}\label{def:ultraproduct-relation}
 В ультрапроизведении отношение $R$ определяется следующим образом:
 \[
 R^{\prod_{i\in I}\mathcal M_i/\mathcal U}
@@ -13196,7 +13332,7 @@ R([f_1],\ldots,[f_n])
 \begin{remark}
 Ультрапроизведение можно понимать как структуру, в которой элементы являются обобщёнными последовательностями элементов исходных структур, а равенство и истинность отношений проверяются ``почти всюду'' относительно ультрафильтра.
 
-Позже это будет выражено точно в теореме Лося:
+Позже это будет выражено точно в \logicref{thm:los}{теореме Лося}:
 \[
 \prod_{i\in I}\mathcal M_i/\mathcal U
 \models
@@ -13211,9 +13347,9 @@ R([f_1],\ldots,[f_n])
 \]
 \end{remark}
 
-Перед доказательством теоремы Лося нужно зафиксировать, как ведут себя термы.
+Перед доказательством \logicref{thm:los}{теоремы Лося} нужно зафиксировать, как ведут себя термы.
 
-\begin{lemma}[Покоординатное вычисление термов]
+\begin{lemma}[Покоординатное вычисление термов]\label{lem:ultraproduct-terms}
 Пусть $t(x_1,\ldots,x_n)$ — $L$-терм. Пусть
 \[
 f_1,\ldots,f_n\in\prod_{i\in I}M_i.
@@ -13254,7 +13390,7 @@ g_t(i)=f_j(i).
 \]
 Утверждение верно.
 
-Если $t$ является константным символом $c$, то по определению интерпретации константы в ультрапроизведении
+Если $t$ является константным символом $c$, то по \logicref{def:ultraproduct-constant}{определению интерпретации константы в ультрапроизведении}
 \[
 c^{\mathcal M}
 =
@@ -13283,7 +13419,7 @@ g_j(i)=
 t_j^{\mathcal M_i}(f_1(i),\ldots,f_n(i)).
 \]
 
-Тогда по определению интерпретации функционального символа в ультрапроизведении
+Тогда по \logicref{def:ultraproduct-function}{определению интерпретации функционального символа в ультрапроизведении}
 \[
 t^{\mathcal M}([f_1],\ldots,[f_n])
 =
@@ -13357,7 +13493,7 @@ f\in\prod_{i\in I}M_i.
 
 Теорема Лося утверждает, что истинность любой формулы первого порядка в ультрапроизведении определяется покоординатно на большом множестве индексов.
 
-\begin{theorem}[Теорема Лося]
+\begin{theorem}[Теорема Лося]\label{thm:los}
 Пусть $\varphi(x_1,\ldots,x_n)$ — $L$-формула. Тогда для любых
 \[
 f_1,\ldots,f_n\in\prod_{i\in I}M_i
@@ -13425,7 +13561,7 @@ X_\varphi(\bar f)\in\mathcal U.
 t_1(\bar x)=t_2(\bar x).
 \]
 
-По лемме о термах имеем
+По \logicref{lem:ultraproduct-terms}{лемме о термах} имеем
 \[
 t_1^{\mathcal M}([\bar f])=[g_1],
 \qquad
@@ -13446,7 +13582,7 @@ g_2(i)=t_2^{\mathcal M_i}(\bar f(i)).
 \[
 [g_1]=[g_2].
 \]
-По определению равенства классов это равносильно
+По \logicref{def:ultraproduct-equivalence}{определению равенства классов} это равносильно
 \[
 \{i\in I\mid g_1(i)=g_2(i)\}\in\mathcal U.
 \]
@@ -13482,7 +13618,7 @@ R(t_1(\bar x),\ldots,t_m(\bar x)),
 \]
 где $R$ — $m$-местный предикатный символ.
 
-По лемме о термах для каждого $j=1,\ldots,m$ имеем
+По \logicref{lem:ultraproduct-terms}{лемме о термах} для каждого $j=1,\ldots,m$ имеем
 \[
 t_j^{\mathcal M}([\bar f])=[g_j],
 \]
@@ -13500,7 +13636,7 @@ R(t_1([\bar f]),\ldots,t_m([\bar f]))
 \[
 \mathcal M\models R([g_1],\ldots,[g_m]).
 \]
-По определению интерпретации предикатного символа в ультрапроизведении это равносильно
+По \logicref{def:ultraproduct-relation}{определению интерпретации предикатного символа в ультрапроизведении} это равносильно
 \[
 \{i\in I\mid
 \mathcal M_i\models
@@ -13814,7 +13950,7 @@ I=A\sqcup(I\setminus A).
 \end{corollary}
 
 \begin{proof}
-Это частный случай теоремы Лося для формулы без свободных переменных.
+Это частный случай \logicref{thm:los}{теоремы Лося} для формулы без свободных переменных.
 \end{proof}
 
 \begin{corollary}
@@ -13837,7 +13973,7 @@ I=A\sqcup(I\setminus A).
 \[
 I\in\mathcal U,
 \]
-по теореме Лося получаем
+по \logicref{thm:los}{теореме Лося} получаем
 \[
 \prod_{i\in I}\mathcal M_i/\mathcal U\models\sigma.
 \]
@@ -13846,7 +13982,7 @@ I\in\mathcal U,
 \begin{remark}
 Таким образом, всякое предложение первого порядка, истинное во всех координатных структурах, истинно и в их ультрапроизведении.
 
-Более того, по теореме Лося достаточно, чтобы предложение было истинно не во всех координатах, а на большом множестве индексов в смысле ультрафильтра.
+Более того, по \logicref{thm:los}{теореме Лося} достаточно, чтобы предложение было истинно не во всех координатах, а на большом множестве индексов в смысле ультрафильтра.
 \end{remark}
 
 
@@ -13856,6 +13992,7 @@ I\in\mathcal U,
 
 Теорему компактности можно переформулировать не только через выполнимость множеств предложений, но и через семантическое следование.
 
+\phantomsection\label{def:semantic-consequence}
 Напомним, что запись
 \[
 \Sigma\models\varphi
@@ -13875,7 +14012,7 @@ I\in\mathcal U,
 \mathcal A\models\varphi.
 \]
 
-\begin{theorem}[Компактность для семантического следования]
+\begin{theorem}[Компактность для семантического следования]\label{thm:semantic-compactness}
 Пусть $\Sigma$ — множество $L$-предложений, а $\varphi$ — $L$-предложение. Если
 \[
 \Sigma\models\varphi,
@@ -13913,7 +14050,7 @@ I\in\mathcal U,
 \Sigma_0\not\models\varphi.
 \]
 
-По определению семантического следования это означает, что для любого конечного
+По \logicref{def:semantic-consequence}{определению семантического следования} это означает, что для любого конечного
 \[
 \Sigma_0\subseteq\Sigma
 \]
@@ -13971,7 +14108,7 @@ I\in\mathcal U,
 \[
 \Sigma\cup\{\neg\varphi\}
 \]
-выполнимо. По теореме компактности всё множество
+выполнимо. По \logicref{thm:compactness}{теореме компактности} всё множество
 \[
 \Sigma\cup\{\neg\varphi\}
 \]
@@ -14037,7 +14174,7 @@ I\in\mathcal U,
 \end{remark}
 
 \begin{remark}
-Эта формулировка эквивалентна обычной теореме компактности.
+Эта формулировка эквивалентна обычной \logicref{thm:compactness}{теореме компактности}.
 
 Действительно, условие
 \[
@@ -14049,7 +14186,7 @@ I\in\mathcal U,
 \]
 невыполнимо.
 
-По компактности, если оно невыполнимо, то уже некоторое конечное подмножество невыполнимо. Такое конечное подмножество имеет вид
+По \logicref{thm:compactness}{компактности}, если оно невыполнимо, то уже некоторое конечное подмножество невыполнимо. Такое конечное подмножество имеет вид
 \[
 \Sigma_0\cup\{\neg\varphi\},
 \]
@@ -14188,7 +14325,7 @@ c^{\omega^+}=N+1.
 
 Значит, всякое конечное подмножество $\Sigma_0\subseteq\Sigma$ имеет модель. Следовательно, $\Sigma$ конечно выполнимо.
 
-По теореме компактности множество $\Sigma$ выполнимо. Значит, существует $L^+$-структура
+По \logicref{thm:compactness}{теореме компактности} множество $\Sigma$ выполнимо. Значит, существует $L^+$-структура
 \[
 \mathcal M^+
 \]
@@ -14362,7 +14499,7 @@ c<\frac14,\ldots
 c^{\mathbb R^+}=\frac1{N+1}.
 \]
 
-Значит, по теореме компактности всё множество $\Sigma$ имеет модель.
+Значит, по \logicref{thm:compactness}{теореме компактности} всё множество $\Sigma$ имеет модель.
 
 В этой модели существует положительный элемент $c$, такой что
 \[
@@ -14533,7 +14670,7 @@ a_1,\ldots,a_n
 \]
 То есть любое конечное подмножество $\Sigma$ имеет модель.
 
-По теореме компактности всё множество $\Sigma$ выполнимо. Значит, существует $L_I$-структура $\mathcal B^+$ такая, что
+По \logicref{thm:compactness}{теореме компактности} всё множество $\Sigma$ выполнимо. Значит, существует $L_I$-структура $\mathcal B^+$ такая, что
 \[
 \mathcal B^+\models\Sigma.
 \]
@@ -14795,7 +14932,7 @@ Mod(\Sigma)
 Класс бесконечных групп аксиоматизируем, но не задаётся одной формулой первого порядка. Интуитивно причина в том, что одна формула имеет конечную длину и не может одновременно потребовать существования $n$ различных элементов для всех $n$.
 \end{remark}
 
-\begin{proposition}
+\begin{proposition}\label{prop:finite-groups-not-axiomatizable}
 Класс конечных групп не аксиоматизируем в логике первого порядка.
 \end{proposition}
 
@@ -14851,7 +14988,7 @@ m\ge N.
 
 Следовательно, $\Gamma_0$ выполнимо. Значит, $\Gamma$ конечно выполнимо.
 
-По теореме компактности $\Gamma$ выполнимо. Пусть
+По \logicref{thm:compactness}{теореме компактности} $\Gamma$ выполнимо. Пусть
 \[
 \mathcal G\models\Gamma.
 \]
@@ -14877,7 +15014,7 @@ m\ge N.
 
 Следующее утверждение является общей формой предыдущего рассуждения.
 
-\begin{lemma}[Компактностная лемма о больших конечных моделях]
+\begin{lemma}[Компактностная лемма о больших конечных моделях]\label{lem:large-finite-models}
 Пусть $\mathcal C$ — аксиоматизируемый класс $L$-структур. Предположим, что в $\mathcal C$ существуют сколь угодно большие конечные модели, то есть для любого $n\ge 1$ найдётся конечная структура
 \[
 \mathcal M_n\in\mathcal C
@@ -14954,7 +15091,7 @@ N=\max\{n_1,\ldots,n_k\}.
 \mathcal M_N\models\Gamma_0.
 \]
 
-Следовательно, всякое конечное подмножество $\Gamma$ выполнимо. По теореме компактности всё множество $\Gamma$ выполнимо.
+Следовательно, всякое конечное подмножество $\Gamma$ выполнимо. По \logicref{thm:compactness}{теореме компактности} всё множество $\Gamma$ выполнимо.
 
 Пусть
 \[
@@ -15263,7 +15400,7 @@ C_N\models\Gamma_0.
 \]
 То есть всякое конечное подмножество \(\Gamma\) выполнимо.
 
-По теореме компактности всё множество \(\Gamma\) выполнимо. Значит, существует \(L'\)-структура \(G\), такая что
+По \logicref{thm:compactness}{теореме компактности} всё множество \(\Gamma\) выполнимо. Значит, существует \(L'\)-структура \(G\), такая что
 \[
 G\models\Gamma.
 \]
@@ -15387,12 +15524,12 @@ x=0
 \end{example}
 
 \begin{example}
-Класс всех конечных групп не является конечно аксиоматизируемым. Более того, как было показано ранее, этот класс вообще не является аксиоматизируемым в логике первого порядка.
+Класс всех конечных групп не является конечно аксиоматизируемым. Более того, как было \logicref{prop:finite-groups-not-axiomatizable}{показано ранее}, этот класс вообще не является аксиоматизируемым в логике первого порядка.
 \end{example}
 
 \subsubsection{Лемма о конечном фрагменте аксиоматизации}
 
-\begin{lemma}[Лемма о конечном фрагменте аксиоматизации]
+\begin{lemma}[Лемма о конечном фрагменте аксиоматизации]\label{lem:finite-axiomatization-fragment}
 Пусть
 \[
 \mathcal C=Mod(\Sigma),
@@ -15508,7 +15645,7 @@ Mod(\Sigma)=Mod(\varphi),
 \]
 где $\Sigma_0\subseteq\Sigma$ конечно, а такое множество выполнимо по доказанному выше.
 
-По теореме компактности множество
+По \logicref{thm:compactness}{теореме компактности} множество
 \[
 \Sigma\cup\{\neg\varphi\}
 \]
@@ -15585,7 +15722,7 @@ Mod(\Sigma_0)=Mod(\Sigma).
 \mathcal D=\{\mathcal A\mid \mathcal A\text{ — }L\text{-структура и }\mathcal A\notin\mathcal C\}.
 \]
 
-\begin{lemma}[Критерий конечной аксиоматизируемости через дополнение]
+\begin{lemma}[Критерий конечной аксиоматизируемости через дополнение]\label{lem:finite-axiomatization-complement}
 Пусть $\mathcal C$ — аксиоматизируемый класс $L$-структур, и пусть $\mathcal D$ — его дополнение.
 
 Тогда
@@ -15652,7 +15789,7 @@ Mod(\Sigma_0)=Mod(\Sigma).
 \]
 невыполнимо.
 
-По теореме компактности существует конечное подмножество
+По \logicref{thm:compactness}{теореме компактности} существует конечное подмножество
 \[
 \Sigma_0\cup\Phi_0\subseteq \Sigma\cup\Phi,
 \]
@@ -16022,7 +16159,7 @@ CDiag(\mathcal A)
 
 Следующая лемма объясняет, зачем нужна полная диаграмма.
 
-\begin{lemma}[Полная диаграмма и элементарные вложения]
+\begin{lemma}[Полная диаграмма и элементарные вложения]\label{lem:complete-diagram-embedding}
 Пусть $\mathcal A$ и $\mathcal B$ — $L$-структуры. Тогда существует элементарное вложение
 \[
 \pi:\mathcal A\to\mathcal B
@@ -16275,7 +16412,7 @@ R(\tau_1,\ldots,\tau_n)
 Полная диаграмма $CDiag(\mathcal A)$ кодирует все формулы первого порядка, истинные в $\mathcal A^+$.
 \end{remark}
 
-\begin{lemma}[Диаграмма и вложения]
+\begin{lemma}[Диаграмма и вложения]\label{lem:atomic-diagram-embedding}
 Пусть $\mathcal A$ и $\mathcal B$ — $L$-структуры. Тогда существует $L$-вложение
 \[
 \pi:\mathcal A\to\mathcal B
@@ -16287,7 +16424,7 @@ R(\tau_1,\ldots,\tau_n)
 \end{lemma}
 
 \begin{proof}
-Доказательство аналогично доказательству леммы о полной диаграмме и элементарных вложениях.
+Доказательство аналогично доказательству \logicref{lem:complete-diagram-embedding}{леммы о полной диаграмме и элементарных вложениях}.
 
 Если дано $L$-вложение
 \[
@@ -16359,7 +16496,7 @@ CDiag(\mathcal A)
 
 В этом разделе докажем восходящую теорему Лёвенгейма--Сколема. Она показывает, что если структура бесконечна, то у неё существуют элементарные расширения сколь угодно большой мощности.
 
-\begin{theorem}[теорема Лёвенгейма--Сколема]
+\begin{theorem}[теорема Лёвенгейма--Сколема]\label{thm:upward-lowenheim-skolem}
 Пусть $\mathcal A$ — бесконечная $L$-структура. Пусть $\kappa$ — кардинал, такой что
 \[
 \kappa\ge \max(|A|,|L|).
@@ -16444,7 +16581,7 @@ a_1,\ldots,a_n
 
 Следовательно, всякое конечное подмножество $\Sigma_0\subseteq\Sigma$ выполнимо. Значит, $\Sigma$ конечно выполнимо.
 
-По теореме компактности существует $L_{A,I}$-структура $\mathcal D^+$ такая, что
+По \logicref{thm:compactness}{теореме компактности} существует $L_{A,I}$-структура $\mathcal D^+$ такая, что
 \[
 \mathcal D^+\models\Sigma.
 \]
@@ -16455,7 +16592,7 @@ a_1,\ldots,a_n
 \[
 \mathcal D^+\models CDiag(\mathcal A),
 \]
-то по лемме о полной диаграмме существует элементарное вложение
+то по \logicref{lem:complete-diagram-embedding}{лемме о полной диаграмме} существует элементарное вложение
 \[
 \pi:\mathcal A\to\mathcal D.
 \]
@@ -16615,7 +16752,7 @@ c_i\ne c_j
 \end{corollary}
 
 \begin{proof}
-По восходящей теореме Лёвенгейма--Сколема для любого кардинала
+По \logicref{thm:upward-lowenheim-skolem}{восходящей теореме Лёвенгейма--Сколема} для любого кардинала
 \[
 \kappa\ge\max(|A|,|L|)
 \]
@@ -16644,7 +16781,7 @@ c_i\ne c_j
 =
 \langle\omega,+,\cdot,0,1\rangle.
 \]
-По восходящей теореме Лёвенгейма--Сколема для любого кардинала
+По \logicref{thm:upward-lowenheim-skolem}{восходящей теореме Лёвенгейма--Сколема} для любого кардинала
 \[
 \kappa\ge\aleph_0
 \]
@@ -16722,7 +16859,7 @@ x<y
 x\le y\wedge x\ne y.
 \]
 
-\begin{lemma}
+\begin{lemma}\label{lem:nonstandard-above-standard}
 Пусть
 \[
 \mathcal M\models Th(\omega_{s\text{-}ring})
@@ -16869,7 +17006,7 @@ y\ne 0\wedge y\ne 1
 a<p.
 \]
 
-Так как \(a\) нестандартен, по предыдущей лемме для любого стандартного \(n\in\omega\)
+Так как \(a\) нестандартен, по \logicref{lem:nonstandard-above-standard}{предыдущей лемме} для любого стандартного \(n\in\omega\)
 \[
 n<a.
 \]
@@ -16991,7 +17128,7 @@ c=N!
 
 Значит, всякое конечное подмножество \(\Sigma\) выполнимо.
 
-По теореме компактности множество \(\Sigma\) выполнимо. Следовательно, существует \(L_c\)-структура
+По \logicref{thm:compactness}{теореме компактности} множество \(\Sigma\) выполнимо. Следовательно, существует \(L_c\)-структура
 \[
 \mathcal M^+
 \]
@@ -17143,7 +17280,7 @@ n_1<c,\ldots,n_k<c
 
 Следовательно, каждое конечное подмножество \(\Sigma\) выполнимо.
 
-По теореме компактности \(\Sigma\) выполнимо. Значит, существует \(L_c\)-структура
+По \logicref{thm:compactness}{теореме компактности} \(\Sigma\) выполнимо. Значит, существует \(L_c\)-структура
 \[
 \mathcal M^+
 \]
@@ -17627,7 +17764,7 @@ L_{ring}=\langle +^2,\cdot^2,-^1,0^0,1^0\rangle.
 
 \textbf{3. Связь гомоморфизмов и вложений.}
 
-Сравним определение гомоморфизма с определением вложения.
+Сравним определение гомоморфизма с \logicref{def:embedding}{определением вложения}.
 
 Для функций условия совпадают: и гомоморфизм, и вложение должны сохранять результат применения функции. То есть если сначала применить функцию в $\mathfrak A$, а потом перенести результат с помощью $\pi$, получится то же самое, что если сначала перенести все аргументы в $\mathfrak B$, а потом применить функцию там.
 
@@ -17647,7 +17784,7 @@ L_{ring}=\langle +^2,\cdot^2,-^1,0^0,1^0\rangle.
 (\pi(a_1),\dots,\pi(a_n))\in R^{\mathfrak B}.
 \]
 
-То есть вложение сохраняет не только истинность отношения, но и его ложность. Кроме того, вложение по определению должно быть инъективным.
+То есть вложение сохраняет не только истинность отношения, но и его ложность. Кроме того, вложение по \logicref{def:embedding}{определению} должно быть инъективным.
 
 Следовательно:
 \[
@@ -17673,7 +17810,7 @@ L_{ring}=\langle +^2,\cdot^2,-^1,0^0,1^0\rangle.
 \sigma:B\to A.
 \]
 
-По определению изоморфизма нужно проверить, что обратное отображение $\sigma$ тоже сохраняет функции и константы.
+По \logicref{def:isomorphism}{определению изоморфизма} нужно проверить, что обратное отображение $\sigma$ тоже сохраняет функции и константы.
 
 Пусть $f$ — функциональный символ арности $n$, а $b_1,\dots,b_n\in B$. Так как $\pi$ сюръективно, можно выбрать элементы $a_1,\dots,a_n\in A$ так, что
 \[
@@ -18161,21 +18298,17 @@ id_A:A\to A
 Следовательно, $Aut(\mathfrak A)$ является группой относительно композиции отображений.
 
 
-\chapter*{Глава 5 покрывает курс А.Станкевича "Дискретная математика s4 вторая половина"}
-\addcontentsline{toc}{chapter}{Глава 5 покрывает курс А.Станкевича "Дискретная математика s4 вторая половина"}
-
-
 \chapter{Теория вычислимости}
 
 пока лень
 
 
 
-\chapter*{Глава 6 покрывает курс Д.Штукенберга "Теория типов"}
-\addcontentsline{toc}{chapter}{Глава 6 покрывает курс Д.Штукенберга "Теория типов"}
-
 \chapter{Теория типов}
 скоро
 
+\backmatter
+\chapter*{Литература}
+\addcontentsline{toc}{chapter}{Литература}
 
 \end{document}
